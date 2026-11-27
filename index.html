@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>นัดอาสาสมัครวิจัย</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Thai:wght@600;700&family=Sarabun:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one header bar with three tabs; each tab is a single working column */
+:root{
+  --bg:#fbfcfd; --bg-2:#fbfcfd; --surface:#fff; --surface-2:#f5f8fa; --line:#e1e8ee; --line-2:#edf1f4;
+  --ink:#10283a; --ink-2:#4b6374; --brand:#0a5ea8; --brand-strong:#084b86; --brand-soft:#e2edf8; --on-brand:#fff;
+  --teal:#0b8a84; --teal-soft:#dcf2ef; --bar:rgba(255,255,255,.92); --bar-ink:#4b6374; --bar-on:#0a5ea8;
+  --ok:#17703f; --ok-soft:#e0f3e8; --warn:#8f5200; --warn-soft:#fcefd6; --bad:#b0261b; --bad-soft:#fbe5e2;
+  --paper:#fff; --paper-ink:#111;
+  --f-display:"IBM Plex Sans Thai","Sarabun",system-ui,sans-serif;
+  --f-body:"Sarabun","Noto Sans Thai","Leelawadee UI",Tahoma,system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace; --r:6px; color-scheme:light;
+}
+*{box-sizing:border-box}
+body{background:var(--bg) linear-gradient(160deg,var(--bg) 0%,var(--bg-2) 100%) fixed;min-height:100vh;color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--f-display);margin:0;line-height:1.3;text-wrap:balance}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+[hidden]{display:none!important}
+.hn{font-family:var(--f-mono);font-weight:600;letter-spacing:.02em}
+.muted{color:var(--ink-2)} .small{font-size:13px} .nowrap{white-space:nowrap}
+
+.bar{background:var(--bar);color:var(--bar-ink);position:sticky;top:env(safe-area-inset-top,0px);z-index:20;border-bottom:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:30}
+.bar-in{width:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding-block:10px;padding-left:max(clamp(16px,2.5vw,40px),env(safe-area-inset-left,0px));padding-right:max(clamp(16px,2.5vw,40px),env(safe-area-inset-right,0px))}
+.logo{font-family:var(--f-display);font-weight:700;color:var(--ink);font-size:16px;display:flex;align-items:center;gap:8px}
+.logo i{width:26px;height:26px;border-radius:6px;background:var(--teal);display:grid;place-items:center;font-style:normal;font-size:18px;line-height:1;color:#fff}
+.tabs{display:flex;gap:2px;overflow-x:auto}
+.tabs a{color:var(--bar-ink);text-decoration:none;padding:7px 12px;border-radius:var(--r);font-weight:600;white-space:nowrap}
+.tabs a:hover{background:var(--surface-2)}
+.tabs a.on{background:var(--brand-soft);color:var(--bar-on)}
+.demo.s-ok{color:var(--ok);background:var(--ok-soft)}.demo.s-info{color:var(--brand);background:var(--brand-soft)}
+.demo{margin-left:auto;font-size:12px;font-weight:700;color:var(--warn);background:var(--warn-soft);padding:2px 10px;border-radius:999px}
+.wrap{width:100%;padding-block:clamp(16px,2vw,28px) 48px;padding-left:max(clamp(16px,2.5vw,40px),env(safe-area-inset-left,0px));padding-right:max(clamp(16px,2.5vw,40px),env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
+.head{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between}
+.head h1{font-size:23px}
+.head p{margin:2px 0 0;color:var(--ink-2)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface);padding:7px 14px;border-radius:var(--r);cursor:pointer;font-weight:600;font-size:14px;white-space:nowrap;line-height:1.3}
+.btn:hover{border-color:var(--brand);color:var(--brand)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.btn.primary:hover{background:var(--brand-strong);color:var(--on-brand)}
+.btn.teal{background:var(--teal);border-color:var(--teal);color:var(--on-brand)}
+.btn.teal:hover{color:var(--on-brand);filter:brightness(1.07)}
+.btn.danger{color:var(--bad)} .btn.danger:hover{border-color:var(--bad)}
+.btn.sm{padding:4px 9px;font-size:13px}
+.btn.lg{padding:10px 18px;font-size:15.5px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;min-width:0;box-shadow:0 1px 3px rgba(16,40,58,.04)}
+.panel>.tw{border-radius:0 0 12px 12px}
+.panel>.tw:first-child{border-radius:12px}
+.panel-h{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line-2)}
+.panel-h h2{font-size:16px}
+.panel-b{padding:16px;display:flex;flex-direction:column;gap:12px}
+.inp{border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:7px 10px;min-height:36px;width:100%}
+.inp:focus{outline:2px solid color-mix(in srgb,var(--brand) 35%,transparent);border-color:var(--brand)}
+textarea.inp{resize:vertical}
+.lbl{font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+@media (max-width:640px){.fg{grid-template-columns:minmax(0,1fr)}}
+.req::after{content:" *";color:var(--bad)}
+.err{color:var(--bad);font-size:13px;font-weight:600}
+
+.tw{overflow-x:auto}
+table.t{width:100%;border-collapse:collapse;font-size:14px}
+table.t th{text-align:left;font-size:12.5px;color:var(--ink-2);background:var(--surface-2);padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;font-weight:600}
+table.t td{padding:9px 10px;border-bottom:1px solid var(--line-2);vertical-align:top}
+table.t tr:last-child td{border-bottom:0}
+.empty{padding:26px;text-align:center;color:var(--ink-2)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:4px;background:var(--brand-soft);color:var(--brand)}
+.enr{display:flex;flex-direction:column;gap:2px;padding:3px 0;min-height:44px}
+.enr+.enr{border-top:1px dashed var(--line);padding-top:6px;margin-top:4px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-weight:600;font-size:13px}
+.chip.ok{background:var(--ok-soft);color:var(--ok)} .chip.warn{background:var(--warn-soft);color:var(--warn)} .chip.info{background:var(--brand-soft);color:var(--brand)}
+
+/* patient form */
+.pblock{border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:10px;background:var(--surface-2)}
+.visits{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px}
+.visit{display:flex;gap:6px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:6px 8px}
+.visit b{font-size:13px;white-space:nowrap;min-width:52px}
+.visit .small{min-width:22px}
+.scanprev{display:block;margin-top:6px;max-width:100%;border:1px solid var(--line);border-radius:8px}
+.notice-sug{border:1px solid #f0b06a;background:#fff7ec;border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.crop-wrap{position:relative;touch-action:none;user-select:none;max-height:64vh;overflow:auto;border:1px solid var(--line);border-radius:10px;background:#2b2f33}
+#cc{display:block;width:100%;height:auto;cursor:crosshair;touch-action:none}
+.crop-box{position:absolute;border:3px solid #e11d48;background:rgba(225,29,72,.06);box-shadow:0 0 0 9999px rgba(0,0,0,.35);pointer-events:none}
+.daychips{display:flex;flex-wrap:wrap;gap:4px}
+.daychips label{display:inline-flex;align-items:center;justify-content:center;min-width:34px;padding:4px 6px;border:1px solid var(--line);border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink-2);background:var(--surface)}
+.daychips label.on,.daychips label:has(input:checked){background:var(--brand);border-color:var(--brand);color:#fff}
+.daychips input{position:absolute;opacity:0;pointer-events:none}
+.daychips label:focus-within{outline:2px solid var(--brand);outline-offset:1px}
+.tdbtn{text-align:left;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tdbtn::after{content:"▾";color:var(--ink-2);font-size:11px}
+.tdbtn.vin{border:0;background:transparent;padding:2px;min-height:28px;width:100%;font-size:14px}
+.tdbtn.empty{color:var(--ink-2)}
+#tdpop{position:fixed;z-index:90;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 36px rgba(16,40,58,.18);padding:10px;width:300px;max-width:calc(100vw - 24px)}
+#tdpop .tdh{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:6px}
+#tdpop .tdh b{font-family:var(--f-display);font-size:15px}
+#tdpop .tdh button,#tdpop .tdf button{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:3px 10px;cursor:pointer;font-weight:600}
+#tdpop .tdg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+#tdpop .tdg span{font-size:12px;color:var(--ink-2);font-weight:600;padding:3px 0}
+#tdpop .tdg button{border:0;background:transparent;border-radius:6px;padding:6px 0;cursor:pointer;font-variant-numeric:tabular-nums}
+#tdpop .tdg button:hover:not(:disabled){background:var(--brand-soft);color:var(--brand)}
+#tdpop .tdg button.today{box-shadow:inset 0 0 0 1px var(--brand)}
+#tdpop .tdg button.sel{background:var(--brand);color:var(--on-brand);font-weight:700}
+#tdpop .tdg button.ok:not(.sel){background:var(--teal-soft);color:var(--teal);font-weight:700}
+#tdpop .tdg button:disabled{color:var(--line);cursor:not-allowed}
+#tdpop .tdg button.out{opacity:.45}
+#tdpop .tdf{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;color:var(--ink-2);gap:6px}
+.visit input{border:0;padding:2px;min-height:28px;background:transparent;width:100%;min-width:0}
+.visit button{border:0;background:transparent;color:var(--ink-2);cursor:pointer;font-size:16px;padding:0 4px}
+.plan-note{font-size:13px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:6px 10px}
+.visit.done{border:2px solid var(--ok);background:var(--ok-soft)}
+.visit.miss{border-color:var(--warn)}
+.visit .att{display:flex;align-items:center;gap:4px;font-size:12.5px;white-space:nowrap;cursor:pointer;color:var(--ink-2)}
+.visit.done .att{color:var(--ok);font-weight:700}
+.visit .att input{accent-color:var(--ok)}
+.vchips{display:flex;flex-wrap:wrap;gap:5px}
+.vchip{display:inline-flex;align-items:center;gap:4px;border:1.5px solid var(--line);background:var(--surface);border-radius:6px;padding:2px 7px;font-size:12.5px;cursor:pointer;white-space:nowrap;line-height:1.4}
+.vchip small{color:var(--ink-2);font-weight:600}
+.vchip:hover{border-color:var(--brand)}
+.vchip.done{border:2px solid var(--ok);background:var(--ok-soft);color:var(--ok);font-weight:600}
+.vchip.done small{color:var(--ok)}
+.vchip.miss{border-color:var(--warn);border-style:dashed}
+.vchip.nt{border-style:dotted;background:#f3f4f6;color:#4b5563;max-width:220px;overflow:hidden;text-overflow:ellipsis;cursor:default}
+.vn{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;background:var(--brand);color:#fff;font-style:normal;font-size:10px;font-weight:700;margin-left:4px;font-family:Georgia,serif}
+.mx.nt{border-style:dotted;background:#f3f4f6;color:#4b5563;cursor:default;font-size:12px;white-space:normal;max-width:130px}
+.vnote{grid-column:1/-1;border:1px dashed var(--line);border-radius:8px;padding:3px 8px;font-size:13px;background:var(--surface);min-width:0;width:100%}
+.visit{flex-wrap:wrap}
+.stchip{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:0 8px;margin-left:6px;vertical-align:1px;white-space:nowrap}.st-complete{background:var(--ok-soft);color:var(--ok)}.st-withdrawn{background:#f1e9fb;color:#6b3fb0}.st-lost{background:#eceff2;color:#4b5563}
+.mx.stop,.vchip.stop{background:#f3f4f6;border:1px dashed #cbd2d9;color:#9aa5b1;text-decoration:line-through}.mx.stop small{color:#9aa5b1}
+.tbadge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#c2410c;color:#fff;font-size:11.5px;font-weight:700;margin-left:2px}
+.mrow td{vertical-align:middle}.odays{font-weight:700;color:#b0261b;white-space:nowrap}
+.sdate-box{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--brand-soft);display:flex;flex-direction:column;gap:6px}.sdate-box .field{max-width:260px}
+.atag{font-size:11px;font-weight:700;border-radius:999px;padding:0 6px;background:#eceff2;color:#4b5563;white-space:nowrap}.atag.ok{background:var(--ok-soft);color:var(--ok)}
+.pnote{font-size:12.5px;color:#7a4a00;background:#fff7e6;border:1px solid #f5dca8;border-radius:6px;padding:1px 7px;margin-top:3px;max-width:320px;white-space:normal;line-height:1.4}
+.vchip.next{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand)}
+.vchip.fu{border:1.5px dashed #7a4fd1;background:#f3eefc;color:#5b34b0;font-weight:600}.vchip.fu small{color:#7a4fd1}
+.lgd.next{background:#fff;border:2px solid var(--brand)}.lgd.fu{background:#f3eefc;border:1.5px dashed #7a4fd1}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--ink-2);align-items:center}
+.legend .vchip{cursor:default}
+
+/* scan */
+.drop{border:2px dashed var(--line);border-radius:10px;padding:22px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center;background:var(--surface);cursor:pointer}
+.drop:hover,.drop.over{border-color:var(--brand);background:var(--brand-soft)}
+.drop b{font-size:16px}
+.prog{height:6px;background:var(--surface-2);border-radius:3px;overflow:hidden;width:100%;margin-top:6px}
+.prog i{display:block;height:100%;background:var(--teal);width:0;transition:width .2s}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media (max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+details summary{cursor:pointer;font-weight:600}
+.dsel{display:flex;gap:8px;align-items:flex-start;font-size:13.5px}
+.dsel input{margin-top:4px;accent-color:var(--brand)}
+
+/* paper */
+.paper-wrap{overflow-x:auto;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:18px}
+.paper{background:var(--paper);color:var(--paper-ink);width:760px;margin:0 auto;padding:34px 40px;box-shadow:0 2px 12px rgba(0,0,0,.12)}
+.sheet{font-family:"TH Sarabun New","TH SarabunPSK","Sarabun",sans-serif;color:var(--paper-ink);font-size:16pt;line-height:1.2}
+.sheet-top{display:flex;justify-content:space-between;font-size:14pt;margin-bottom:8px}
+.dbox{border:1.3px solid var(--paper-ink);padding:10px 16px 14px;margin-bottom:22px;break-inside:auto}
+.dbox h3{font-family:inherit;font-size:16pt;font-weight:700;margin:0 0 8px 0;color:var(--paper-ink);break-after:avoid;page-break-after:avoid}
+.dbox ol{margin:0;padding-left:44px;display:flex;flex-direction:column;gap:9px}
+.dbox li{font-size:16pt;line-height:1.2;padding-left:14px;break-inside:avoid;page-break-inside:avoid}
+.dbox .l1{font-weight:400}.dbox .l1 b{font-weight:700}
+.dbox .l2{display:flex;flex-wrap:wrap;gap:0;font-size:16pt;margin-top:2px}
+.dbox .l2 .hn{font-family:inherit;font-weight:400;color:var(--paper-ink);letter-spacing:0;min-width:2.1in}
+.dbox.newpage{break-before:page;page-break-before:always}
+#print-root{display:none}
+
+/* modal & toast */
+.modal-bg{position:fixed;inset:0;background:rgba(6,20,32,.5);display:flex;justify-content:center;align-items:flex-start;padding:24px max(12px,env(safe-area-inset-right,0px)) 24px max(12px,env(safe-area-inset-left,0px));overflow-y:auto;z-index:50}
+.modal{background:var(--surface);border-radius:10px;width:min(820px,100%);margin:auto 0;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.modal.sm{width:min(440px,100%)}
+.modal.wide{width:min(1000px,100%)}
+.modal-h{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line-2)}
+.modal-h h2{font-size:18px}
+.modal-b{padding:18px 20px;display:flex;flex-direction:column;gap:14px}
+.modal-f{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding:12px 20px;border-top:1px solid var(--line-2);background:var(--surface-2);border-radius:0 0 10px 10px}
+#savebar.sb{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:85;display:flex;align-items:center;gap:10px;padding:11px 20px;border-radius:999px;background:#0a5ea8;color:#fff;font-weight:700;font-size:15px;box-shadow:0 10px 30px rgba(16,40,58,.25);transition:opacity .2s,transform .2s;max-width:calc(100% - 32px)}
+#savebar.sb.on{opacity:1;transform:translate(-50%,0)}#savebar.sb.ok{background:#17703f}#savebar.sb.err{background:#b0261b}
+#savebar .sp{width:16px;height:16px;border-radius:50%;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;animation:sbspin .8s linear infinite;flex:none}
+@keyframes sbspin{to{transform:rotate(360deg)}}
+.toast{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:8px;max-width:min(440px,calc(100% - 32px));z-index:80;font-size:14px}
+
+/* dashboard */
+.exp{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.expc{border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.expc b{font-size:15px}.expc .btn{margin-top:auto}
+.dash-filters{flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:2px;box-shadow:0 1px 3px rgba(16,40,58,.04);border-top:4px solid var(--brand)}
+.kpi.k-ok{border-top-color:var(--ok)} .kpi.k-info{border-top-color:var(--teal)} .kpi.k-warn{border-top-color:var(--warn)}
+.kl{font-size:13px;color:var(--ink-2);font-weight:600}
+.kv{font-family:var(--f-display);font-size:34px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}
+.k-ok .kv{color:var(--ok)} .k-warn .kv{color:var(--warn)} .k-info .kv{color:var(--teal)}
+.ks{font-size:12.5px;color:var(--ink-2)}
+.kbar{height:6px;border-radius:3px;background:var(--surface-2);overflow:hidden;margin:4px 0 2px}.kbar i{display:block;height:100%;background:var(--ok)}
+@media (max-width:820px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.week{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.wday{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:8px 4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.wday:hover{border-color:var(--brand)}
+.wday.on{border:2px solid var(--brand);background:var(--brand-soft)}
+.wday .wd{font-size:12px;color:var(--ink-2);font-weight:600}
+.wday .wn{font-size:18px;font-weight:700;font-family:var(--f-display)}
+.wday.today .wn{color:var(--brand)}
+.wbar{height:44px;width:14px;background:var(--surface-2);border-radius:4px;display:flex;align-items:flex-end;overflow:hidden;margin:2px 0}.wbar i{display:block;width:100%;background:var(--teal);border-radius:4px}
+.wday b{font-size:14px}
+.wday .wdoc{font-size:11px;color:var(--ink-2);text-align:center;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+@media (max-width:560px){.wday .wdoc{display:none}.wbar{height:30px}}
+tr.row-done td{background:color-mix(in srgb,var(--ok-soft) 60%,transparent)}
+tr.row-done td:first-child{box-shadow:inset 3px 0 0 var(--ok)}
+/* projects */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}
+.pcard{all:unset;box-sizing:border-box;cursor:pointer;background:var(--surface);border:1px solid #e6ecf1;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px;box-shadow:0 1px 3px rgba(16,40,58,.05);transition:box-shadow .15s,border-color .15s,transform .15s;min-width:0}
+.pcard:hover{border-color:var(--brand);box-shadow:0 8px 24px rgba(16,40,58,.1);transform:translateY(-2px)}
+.pcard:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.pc-top{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
+.pc-top h3{font-size:17px;margin:6px 0 2px;line-height:1.35}
+.pc-plan{display:flex;flex-wrap:wrap;gap:5px}
+.pc-plan span{font-size:12.5px;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:1px 9px;white-space:nowrap}
+.pc-plan small{font-weight:700;color:var(--brand);margin-right:4px}
+.pc-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2);padding:10px 0}
+.pc-stats div{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1px}
+.pc-stats b{font-family:var(--f-display);font-size:22px;line-height:1.2}
+.pc-stats span{font-size:11.5px;color:var(--ink-2);line-height:1.3}
+.c-ok{color:var(--ok)}.c-warn{color:var(--warn)}.c-teal{color:var(--teal)}
+.pc-foot{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.pc-go{color:var(--brand);font-weight:700;white-space:nowrap}
+.ring{flex:none}
+.pj-back{margin-bottom:-6px}
+.pj-hero{border-radius:18px;background:linear-gradient(120deg,#0a5ea8 0%,#0b7d96 60%,#0b8a84 100%);color:#fff;box-shadow:0 10px 30px color-mix(in srgb,#0a5ea8 22%,transparent);position:relative;overflow:hidden}
+.pj-hero::after{content:"";position:absolute;right:-50px;top:-90px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.08)}
+.pj-hero-in{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between;padding:22px clamp(18px,3vw,30px)}
+.pj-hero h1{color:#fff;font-size:clamp(20px,2.3vw,27px);margin:6px 0 6px}
+.tag.light{background:rgba(255,255,255,.18);color:#fff}
+.pj-plan{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13.5px}
+.pj-plan span{background:rgba(255,255,255,.16);border-radius:999px;padding:1px 10px}
+.kpis5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.kpis5 .kpi{grid-template-columns:1fr}.kpis5 .kpi>*:not(.ki){grid-column:auto}
+.kpi-ring{display:flex!important;align-items:center;gap:12px}
+.kpi-ring>div{display:flex;flex-direction:column}
+@media (max-width:1100px){.kpis5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.kpis5{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis5 .kpi-ring{grid-column:1/-1;justify-content:center}.pgrid{grid-template-columns:minmax(0,1fr)}}
+.pj-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.pj-grid>.panel{display:flex;flex-direction:column}
+@media (max-width:980px){.pj-grid{grid-template-columns:minmax(0,1fr)}}
+.vbars{gap:10px}
+.vbar{display:grid;grid-template-columns:120px minmax(0,1fr) 150px;gap:12px;align-items:center}
+.vbl{display:flex;gap:6px;align-items:baseline;white-space:nowrap}
+.vbt{height:12px;border-radius:6px;background:var(--surface-2);overflow:hidden;display:flex}
+.vbt i{display:block;height:100%}
+.vb-ok{background:var(--ok)}.vb-miss{background:#f0b06a}
+.vbn{white-space:nowrap}
+@media (max-width:560px){.vbar{grid-template-columns:70px minmax(0,1fr)}.vbn{grid-column:2}}
+.lgd{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--surface-2);border:1px solid var(--line);margin-right:5px;vertical-align:-1px}
+.lgd.ok{background:var(--ok);border-color:var(--ok)}.lgd.miss{background:#f0b06a;border-color:#f0b06a}
+.up-list{max-height:420px;overflow:auto}
+.up{display:flex;gap:12px;align-items:center;padding:9px 16px;border-bottom:1px solid var(--line-2)}
+.up:last-child{border-bottom:0}
+.up-d{width:46px;flex:none;border-radius:10px;background:var(--brand-soft);color:var(--brand);display:flex;flex-direction:column;align-items:center;padding:4px 0;line-height:1.15}
+.up-d b{font-size:18px;font-family:var(--f-display)}.up-d small{font-size:11.5px;font-weight:600}
+.up .av{width:26px;height:26px;font-size:12px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:transparent;padding:6px 13px;cursor:pointer;font-weight:600;font-size:13px;color:var(--ink-2)}
+.seg button.on{background:var(--brand);color:#fff}
+.mx-t th.c{text-align:center}
+.mx-t td{white-space:nowrap}
+.mx-cell{text-align:center;padding:6px 5px!important}
+.mx{border:1.5px solid var(--line);background:var(--surface);border-radius:8px;padding:3px 7px;font-size:12.5px;cursor:pointer;display:inline-flex;flex-direction:column;align-items:center;line-height:1.25;min-width:86px;font-variant-numeric:tabular-nums}
+.mx small{font-size:10.5px;color:var(--ink-2)}
+.mx:hover{border-color:var(--brand)}
+.mx.done{background:#c6e0b4;border-color:#8fbf73;color:#1f5a14;font-weight:700}
+.mx.done small{color:#2e6b20}
+.mx.miss{background:#fde8d4;border-color:#f0b06a;border-style:dashed;color:#8a4a00}
+.mx.next{border-color:var(--brand);box-shadow:inset 0 0 0 1px var(--brand);color:var(--brand);font-weight:700}
+.mx.fu{border:1.5px dashed #7a4fd1;background:#f3eefc;color:#5b34b0;font-weight:700}.mx.fu small{color:#7a4fd1;font-weight:600}.mx.next small,.mx.fu small{font-weight:700}
+.mx.none{border:0;background:transparent;cursor:default;min-width:0;color:var(--ink-2)}
+.mx-wrap{max-height:70vh;overflow:auto}
+.mx-t thead th{position:sticky;top:0;z-index:2}
+.mx-t td:nth-child(3),.mx-t th:nth-child(3){position:sticky;left:0;z-index:1;background:var(--surface);box-shadow:1px 0 0 var(--line-2)}
+.mx-t th:nth-child(3){z-index:3;background:#f4f7fa}
+
+/* responsive: wide screens use space, phones get card rows */
+@media (min-width:1500px){body{font-size:15.5px}}
+.scan-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:stretch}
+.scan-grid>.panel{display:flex;flex-direction:column}
+.scan-grid>.panel>.panel-b{flex:1}
+.scan-grid .panel-h{min-height:54px}
+.scan-grid .preview{grid-column:1/-1}
+@media (max-width:900px){.scan-grid{grid-template-columns:minmax(0,1fr)}}
+.paper{max-width:100%}
+@media (max-width:820px){.paper{padding:20px 16px}.paper-wrap{padding:10px}.dbox{padding:12px 12px 10px}.dbox h3{margin-left:0}.dbox ol{padding-left:22px}.dbox li{font-size:15px}.dbox .l2{gap:2px 20px}}
+@media (max-width:760px){
+  table.resp thead{display:none}
+  table.resp,table.resp tbody,table.resp tr,table.resp td{display:block;width:100%}
+  table.resp tr{border-bottom:1px solid var(--line);padding:10px 4px}
+  table.resp td{border:0;padding:4px 10px;min-width:0!important}
+  table.resp td[data-label]::before{content:attr(data-label);display:block;font-size:11.5px;font-weight:600;color:var(--ink-2);margin-bottom:2px}
+  table.resp td.act{display:flex;gap:6px;padding-top:8px}
+  table.resp td.inl{display:inline-block;width:auto;font-size:16px}
+  table.resp td.inl::before{display:none!important}
+  .head .btn.lg{width:100%;justify-content:center}
+  .bar-in{gap:6px 12px}
+  .demo{margin-left:0}
+  .modal-bg{padding:0}
+  .modal{border-radius:0;min-height:100%;width:100%}
+  .modal-f{border-radius:0;position:sticky;bottom:0}
+  #q{max-width:none!important}
+}
+/* ---------- visual polish ---------- */
+:root{--r:8px;--shadow-1:0 1px 2px rgba(16,40,58,.05),0 2px 8px rgba(16,40,58,.04);--shadow-2:0 4px 18px rgba(16,40,58,.08)}
+body{background:#f7f9fb}
+.bar{background:rgba(255,255,255,.94);box-shadow:0 1px 0 var(--line)}
+.logo{gap:10px}
+.logo .mark{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--brand),var(--teal));box-shadow:0 4px 12px color-mix(in srgb,var(--brand) 35%,transparent)}
+.logo .mark svg{width:20px;height:20px}
+.logo .lt{display:flex;flex-direction:column;line-height:1.2}
+.logo .lt b{font-size:16px}
+.logo .lt small{font-family:var(--f-body);font-weight:500;font-size:11.5px;color:var(--ink-2);max-width:240px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs a{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;border-radius:999px}
+.tabs a svg{width:17px;height:17px;flex:none}
+.tabs a.on{background:var(--brand);color:#fff;box-shadow:0 3px 10px color-mix(in srgb,var(--brand) 30%,transparent)}
+.btn{border-radius:8px;transition:background .15s,border-color .15s,box-shadow .15s,transform .05s}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn.primary{box-shadow:0 3px 10px color-mix(in srgb,var(--brand) 28%,transparent)}
+.btn.teal{box-shadow:0 3px 10px color-mix(in srgb,var(--teal) 28%,transparent)}
+.panel{border-radius:14px;border-color:#e6ecf1;box-shadow:var(--shadow-1)}
+.panel-h{padding:14px 18px}
+.panel-h h2{display:flex;align-items:center;gap:8px;font-size:16.5px}
+.panel-h h2::before{content:"";width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--teal));flex:none}
+.panel-b{padding:18px}
+.panel>.tw{border-radius:0 0 14px 14px}.panel>.tw:first-child{border-radius:14px}
+table.t th{background:#f4f7fa;text-transform:none;letter-spacing:.01em;padding:10px 12px}
+table.t td{padding:11px 12px;vertical-align:middle}
+table.t tbody tr{transition:background .12s}
+table.t tbody tr:hover td{background:#f7fafc}
+.person{display:inline-flex;align-items:center;gap:10px}
+.av{width:32px;height:32px;border-radius:50%;display:inline-grid;place-items:center;flex:none;font-weight:700;font-size:14px;color:var(--av);background:color-mix(in srgb,var(--av) 13%,#fff);border:1px solid color-mix(in srgb,var(--av) 22%,#fff)}
+.hn{color:#24435a}
+.tag{border-radius:6px;padding:2px 8px}
+.vchip{border-radius:999px;padding:3px 10px}
+.chip{border-radius:999px}
+.head h1{font-size:24px;letter-spacing:-.005em}
+.inp{border-radius:8px;border-color:#dbe4eb}
+.legend{gap:8px 16px}
+.hero{border-radius:18px;background:linear-gradient(120deg,#0a5ea8 0%,#0b7d96 55%,#0b8a84 100%);color:#fff;position:relative;overflow:hidden;box-shadow:0 10px 30px color-mix(in srgb,#0a5ea8 25%,transparent)}
+.hero::after{content:"";position:absolute;right:-60px;top:-80px;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero::before{content:"";position:absolute;right:120px;bottom:-110px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.06)}
+.hero-in{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between;padding:22px clamp(18px,3vw,30px)}
+.hero-eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.06em;opacity:.85;text-transform:uppercase}
+.hero h1{font-size:clamp(22px,2.6vw,30px);color:#fff;margin:2px 0 4px}
+.hero p{margin:0;opacity:.92}
+.hero p b{font-size:1.1em}
+.hero-note{display:inline-block;background:rgba(255,255,255,.18);border-radius:999px;padding:1px 10px;font-size:12.5px;margin-right:6px}
+.hero-btn{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35);color:#fff}
+.hero-btn:hover{background:rgba(255,255,255,.24);color:#fff;border-color:#fff}
+.hero-btn.solid{background:#fff;color:var(--brand);border-color:#fff}
+.hero-btn.solid:hover{background:#eef5fc;color:var(--brand)}
+.kpi{border-top:0;border-radius:14px;padding:16px 18px;display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;box-shadow:var(--shadow-1);border-color:#e6ecf1}
+.kpi>*:not(.ki){grid-column:2}
+.ki{grid-row:1/span 4;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand)}
+.ki svg{width:22px;height:22px}
+.k-ok .ki{background:var(--ok-soft);color:var(--ok)}.k-info .ki{background:var(--teal-soft);color:var(--teal)}.k-warn .ki{background:var(--warn-soft);color:var(--warn)}
+.kv{font-size:30px}
+.wday{border-radius:12px;transition:border-color .15s,box-shadow .15s}
+.wday:hover{box-shadow:var(--shadow-2)}
+.wday.on{background:linear-gradient(180deg,var(--brand-soft),#fff)}
+.wbar i{background:linear-gradient(180deg,var(--teal),var(--brand))}
+.drop{border-radius:14px;background:linear-gradient(180deg,#fbfdff,#f4f8fb)}
+.modal{border-radius:16px}
+.modal-h{padding:16px 22px}.modal-b{padding:20px 22px}.modal-f{padding:14px 22px;border-radius:0 0 16px 16px}
+.pblock{border-radius:12px;background:#f7fafc}
+.visit{border-radius:10px}
+.expc{border-radius:12px;transition:box-shadow .15s}.expc:hover{box-shadow:var(--shadow-2)}
+.empty{padding:36px 16px}
+.toast{border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+@media (max-width:760px){.tabs a span{font-size:13.5px}.tabs a{padding:7px 10px}.logo .lt small{display:none}.hero-in{align-items:flex-start}}
+@media (max-width:560px){.tabs a span{display:none}.tabs a{padding:9px}.kpi{grid-template-columns:1fr}.kpi>*:not(.ki){grid-column:1}.ki{display:none}}
+a.btn{text-decoration:none}
+@media print{.hero{display:none}}
+@page{size:A4 portrait;margin:14mm 14mm 16mm}
+@media print{
+  :root{color-scheme:light}
+  body{background:#fff!important}
+  body::before,.bar,.wrap,#modal-root,.toast{display:none!important}
+  #print-root{display:block!important}
+}
+</style>
+</head>
+<body>
+
+
+<header class="bar"><div class="bar-in">
+  <div class="logo"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17M9 15l2 2 4-4"/></svg></span><span class="lt"><b>นัดอาสาสมัครวิจัย</b><small id="unit-name"></small></span></div>
+  <nav class="tabs" id="tabs"></nav>
+  <span class="demo" id="sync">กำลังเริ่มระบบ…</span><button class="btn sm" data-act="refresh" id="refresh-btn" title="โหลดข้อมูลล่าสุด">↻ รีเฟรช</button><button class="btn sm" id="logout-btn" hidden onclick="doLogout()" title="ออกจากระบบ">ออกจากระบบ</button>
+</div></header>
+<main class="wrap" id="main"></main>
+<div id="modal-root"></div>
+<div id="print-root"></div>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>window.API_URL="https://script.google.com/macros/s/AKfycbyx8yzfE4oGyWqVhMUxZ9xI4MkFKpnX_3F2a4O0Az7MocNuXf7OHNihOCAKULCyLGFK/exec";</script>
+<script>
+// show any start-up error on the page instead of a blank screen, with the exact failing line of our own code
+var __EXP=[5381,1511401782,3427993913,1696785966,708666446,1161644304,596225522,4151730856,1766483026,3712544807,1373638911,1424138250,2117969294,2151639224,2408655617,983058149,5381,62756725,93371813,3862309894,2467170197,1565776717,328532991,4271595392,3571960048,3490228889,550804926,2789018549,67011660,3699511166,4201656705,3149734657,3527355946,647896035,2926733886,279310039,3269166079,222519442,2264037017,20397172,1593046396,2619354733,1331501879,4206900446,2276794487,2976281093,2006199228,2454961388,798436360,356336502,4070486656,513128528,2790954237,2691728931,3187399761,3678034094,526675728,2008452930,374473461,1142478427,2671540336,3428707610,177624,2480623288,1898583012,3332143129,3950710841,1088882867,1296132775,1341937214,1969589274,1007919248,3072186146,177624,1230266801,2072129183,1850264595,715392356,4201663943,998965008,830338167,2408451696,3548218902,3609428832,3814980087,2726045640,1010942112,1077006459,4021628678,5381,2938254890,893840021,3449382637,2447628453,389758119,935041792,169542529,3730484761,3573729944,742854442,3909928734,1571256170,177624,5381,3497333991,3978862868,886136693,3121709804,203234096,4225732926,2340307712,2421733692,3412774760,1984800076,3807382005,2067126041,2921412094,2215945917,2719534465,2350354311,565108908,3362986483,1169586158,4036166032,571748068,5381,1330919422,31722613,2741209821,1414301884,3610387430,1302604249,860359306,2445279952,2291604263,2406593274,652443478,712326061,177624,1093541654,5381,3683331944,1537147193,2534649328,3913907628,4156536053,3435177587,1624721466,1958832378,4185862467,4022182566,2568245465,824961931,1619727943,2591714039,559118581,1789032235,3271242015,449932547,4034220469,3557242321,2877304099,4146327139,855605027,3605633443,1551291607,24411449,2395695820,177624,5381,2849762011,3566222071,3568950632,1659146866,378993150,3241014516,4282667836,2011645859,1517369838,1587020749,3654057279,4227000113,1524978549,2512763722,2444367939,1102592984,2904641102,3536437529,3674271344,2112631880,1393688248,2483033012,203600238,3391024921,3580887022,4162435895,890992747,448409248,3424920018,3233183014,537193598,3397552418,2121662581,29023776,3946435068,2360431133,3903833144,230226623,1983999214,3457150955,1775204096,138571678,1014218117,177624,2021025152,4173173328,1956991734,1823828987,2329538333,277696749,1127224454,50454314,3031975034,815578500,487367051,2267872920,3569143143,165532414,1120848204,2074527444,4127009608,207504759,2499500718,1837668729,2378558537,3518017711,4291561524,899978899,623733870,4202406897,4272900321,853778679,3567345485,3855292337,3593309232,2110145341,1848168188,1696926078,1123825268,551134862,177624,2908852064,1071411800,525403831,2034700665,1039221372,5381,921431178,660477894,1435123380,2198405943,3461076482,3267384045,4023521221,1147863411,381289031,3517975750,177624,3673177563,748173843,609517544,3314470200,2402639472,2604123912,3085165161,3607707253,3662283026,1233087214,3258897307,2138093029,516360849,177624,360443046,1772996496,218841318,827061710,4043176651,249989153,3427619482,755098955,1396296107,669484888,2988763779,3303802905,1945432703,3010557203,4115436715,340521871,1921753019,2431777328,1438973821,1664404325,2368095577,1286238810,3250327917,1284456396,3424842096,1514767481,3198948653,899978899,652645344,722407167,2408438693,645068704,3008484983,4252042495,370715857,899978899,1936043873,2683699260,4052817035,215567266,2051211574,3014389311,1956288823,3197832930,2501816982,177624,1210859333,5381,1886341356,1733137550,1821569649,3150539306,2641517068,1221332702,794460822,3458659261,2823942689,1139383368,3050766482,1443507248,39454947,3793242790,2877350294,177624,5381,4031021028,1600786559,798743191,2127220067,4115436715,1003445353,2633210958,71507839,4112104809,4143451751,3934617018,4291785077,2627058792,2487178004,1318597143,908654326,2209140596,6673174,2982469003,1677661221,1214659619,198475847,216399594,1185079659,3551984198,3890402381,698060275,689683946,1110336310,2388661434,2199657264,2536853071,1326127339,174136929,55658446,4282328729,2295122335,2414899148,2793547678,3532490044,749592451,1148482919,3336235277,368084740,3807849067,372905764,1934813081,175562343,3081635512,2220978925,3523713359,704002850,3195087186,1677833346,1918635419,2246639794,1353633537,1177427430,100892923,95109162,177624,5381,3767689220,409387891,1583435123,3670792431,506032723,789013740,3529858076,3247705877,2881223221,1300257764,2789128766,3653362796,3884542729,3896284886,4059368703,1671052890,2052188367,2521749124,3586724404,3422400317,3657934867,3899525166,163823727,3147856825,772047069,892483162,42870977,3540177319,411956179,95109162,276630010,177624,2022515584,4182441414,3127463121,537830191,177624,393291931,4138756268,2817834858,2409949224,3867431,1463427116,1455703841,3888153852,2724329959,907199084,3764774721,3607253861,720668725,177624,2580858445,1321377937,1083583687,4098187442,911378519,177624,1134817487,3044787540,2426849385,1922012760,1018278232,1468429322,4182996411,177624,3205337046,2406820417,1920897115,2080498641,3259541994,59840539,1713037445,2757551744,3909215488,3274152102,3850427185,1633771850,510379480,2360380769,477448088,3008484983,191406592,2317653370,3472454635,796483754,4278406471,3177533395,3270602207,2631509935,1838080621,1700828835,940163716,3008484983,1963007889,2085287685,533752984,824474312,177624,3531023075,2239539479,2667056381,2308963022,2475992609,1259163010,2325886547,3791759000,68792668,2294062985,94912291,334073707,177624,2695997381,599581351,595993832,813538536,3992859470,317174104,330353964,177624,193297706,837109861,2104830794,904695896,822216406,2746372310,3273904707,1300541514,105726381,4199025803,2929304488,3631930374,2230143427,683919212,3035568295,3084460187,1420912553,1859328519,475023406,721346136,1278068975,2678501307,1110993877,3054873105,3792181301,4055757494,1411904941,1152373497,2287646083,2309934408,560496287,46693259,3677972106,3767491631,3260794159,737687111,1761771116,2634916508,823058915,1760632173,1753792881,3480409811,559694355,218569892,1985208952,592426281,37896460,912513942,1149788748,1663508267,3661618924,1161096105,1196251422,3320700747,2387904809,47144337,3138200481,3851349571,266145088,2310550165,954967237,1436308972,4209842052,431827918,2297678649,177624,1420611669,3165627041,1513151197,1396981957,3185416431,940361400,2848327655,3974323324,2241695586,1505334830,1207407624,3397573417,1578912703,193341144,1825987237,172316693,177624,5381,636307823,1507091169,3044787540,3610954662,1938957036,3657603697,1340812589,1206803378,689177779,3387615763,3581853983,3483450530,2968957625,3060154169,4254635913,1324955756,394211626,1034131249,604647306,2172158831,95109162,3557532990,1250834557,2837915621,3205820364,177624,2290262452,2003869587,1547906615,1536089553,2146259484,2912680022,193341144,1001400974,177624,5381,1458138880,223906167,3541632364,3208456482,696533148,3507518261,2519201938,4162104049,2000907429,412311060,2079991735,3878955370,4247305475,4086673994,668016272,2489228616,2343877291,382691581,1206674482,3708216149,2807212198,824435710,3378911697,1286657012,2424677352,258856098,1073066885,2900812032,18713741,2215723240,984373233,2132264650,3574844705,2564499001,3863273296,3415335722,95109162,3703000480,3588910628,1685495624,310705410,696956806,3334731600,2735813605,534930735,720002577,1586018448,1137940452,972898945,141026518,777119887,2551364867,193341144,1387748510,1248833622,177624,2633115177,2920561733,3432971854,3443678498,1726488200,1895456132,5861603,2997176447,3231866289,3578096771,4210723832,1942795396,2915533501,1763875459,1016556982,3245118,3399125427,3755899554,226057696,3707995346,2455410383,4138480095,3363054094,1387748510,1778489813,177624,3535625706,1571909079,492871327,3872256792,4030560092,2480107857,1909573229,1086291648,4209830059,1679768708,177624,1360178625,1836129674,2338365645,1240729338,1083623261,1490944757,2807768375,1498046954,934877034,310596594,3917042611,3318160746,3969271383,2723183515,2444141,381347652,2511753103,211611219,2424300899,606708678,1907003430,2543256543,515951963,1042694699,2258394413,2370820254,2823216206,3061579570,1668922324,2615249947,1143400630,1055761554,2893420881,3818322239,3920092231,1505296112,1065466667,279561313,2646476459,3959527094,3661369888,2374968357,1918563769,561623523,1454010636,2565865848,514270914,4171524311,1439748783,2321548795,1090532924,624706533,95109162,1416689278,3728281386,708111360,2171080593,1144957730,2650532378,3281887406,2222604385,3737053075,1555242396,3692417003,2063754626,2943474464,952455809,1746865392,4136523210,177624,5381,2738966065,3303950487,2738131557,177624,526759336,632169551,1224695666,3705698298,525720792,177624,5381,52739723,1417065641,813324848,2353452320,2679462601,801987695,1820815705,4201908652,2768690874,4247988005,3928496285,1515083067,2971445369,3461034044,899978899,4142338145,3789209937,3655739432,3995720685,1677348626,885501976,3201140271,3449397946,177624,5381,2508165592,3006047751,4154292755,4272187373,4188694179,1242716324,182513564,2154373737,1731058327,1857440980,57429668,2960058608,1672594331,2295122335,4205266451,2826317549,1025544861,1247721484,643616690,3421094651,3920675112,877183477,1499876834,2495865490,95109162,177624,5381,4152673797,3900027560,1269099643,4156046161,796931566,177624,1023037314,2769004817,2829897377,1413305399,627475017,1556419537,2160284106,2215478010,531340166,177624,107725389,1386302968,2863159852,389119050,1346509566,1926217924,362829747,177624,1974888790,151745696,3712934620,4023682504,748124105,1825205140,468379753,1563170236,4055094448,815131699,1181094422,3851858373,5381,4087511516,1145925878,2837520747,850940324,3096552710,5381,2783423240,3406469040,566525082,3332294995,2068710052,1391385524,1002317047,4125471433,3877410716,2777522564,2811385412,1097195478,3995305396,3738363125,500019581,2166051600,3776167508,389892380,542187486,4178281182,1436983001,2964684913,3752816022,3028118933,1271531224,1978526677,2022313302,2402767431,3116644089,2581320333,2838837833,488019062,2820839875,2124833441,3073911415,5861603,151745696,1975550183,2962564460,193433386,4223349750,3170303413,1087369555,3090326766,2122550261,2257835073,1845485088,193433386,43341071,410244582,1453843736,780815682,2930026745,983206210,3283464152,2895280412,4196976223,2971151464,2293480193,80860418,282057287,388551766,2403014802,2900194932,498853766,5381];
+function __h(l){var h=5381;for(var i=0;i<l.length;i++)h=((h*33)^l.charCodeAt(i))>>>0;return h}
+window.addEventListener('error',function(ev){try{var m=document.getElementById('main');if(!m||m.textContent.trim())return;
+  var msg=String(ev.message||ev.error||''),where='';
+  if(/SyntaxError/.test(msg)){var target=msg.replace(/^.*?SyntaxError:\s*/,'').replace(/^Failed to execute 'write' on 'Document':\s*/,'');
+    var ss=document.getElementsByTagName('script');for(var i=0;i<ss.length&&!where;i++){var t=ss[i].text;if(!t||ss[i].type)continue;
+      try{new Function(t)}catch(e){if(String(e.message).indexOf(target)<0)continue;var L=t.split('\n'),lo=1,hi=L.length;
+        while(lo<hi){var mid=(lo+hi)>>1,bad=false;try{new Function(L.slice(0,mid).join('\n'))}catch(e2){bad=String(e2.message).indexOf(target)>=0}if(bad)hi=mid;else lo=mid+1}
+        where='script #'+i+' line '+lo+':\n'+String(L[lo-1]||'').slice(0,400);
+        if(__EXP){var k=0;while(k<L.length&&k<__EXP.length&&__h(L[k])===__EXP[k])k++;where+='\n\n[check] served lines '+L.length+' / expected '+__EXP.length+' · first difference at line '+(k+1)+':\n'+String(L[k]||'').slice(0,300)}}}}
+  var box=document.createElement('div');box.className='empty';box.style.cssText='padding:40px;text-align:left';
+  box.innerHTML='<b>หน้าเว็บโหลดไม่สำเร็จ</b><br>กรุณาแคปหน้าจอนี้ส่งให้ผู้ดูแลระบบ';var pre=document.createElement('pre');pre.style.cssText='white-space:pre-wrap;font-size:12px;background:#f3f4f6;padding:10px;border-radius:8px';
+  pre.textContent=msg+'\n'+(where||String(ev.filename||'').slice(-60)+':'+(ev.lineno||'')+':'+(ev.colno||''));box.appendChild(pre);m.innerHTML='';m.appendChild(box)}catch(e){}});
+</script>
+<script>
+'use strict';
+const KEY='rfu-simple-v1';
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const toISO=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parseD=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addDays=(s,n)=>{const d=parseD(s);d.setDate(d.getDate()+n);return toISO(d)};
+const TODAY=toISO(new Date());
+const TH_M=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const fmtD=s=>{if(!s)return '—';const d=parseD(s);return `${d.getDate()} ${TH_M[d.getMonth()]} ${d.getFullYear()+543}`};
+const uid=p=>p+Math.random().toString(36).slice(2,9);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const inFrame=false;
+const MAXV=10;
+
+/* ---------- data ---------- */
+let db;
+/* Runs against Google Sheets through google.script.run when served by Apps Script;
+   otherwise (opened as a plain file) it runs as a local demo stored in this browser. */
+// Page hosted outside Google (GitHub Pages): talk to the Apps Script web app with fetch, same calls as google.script.run
+if(window.API_URL&&!(window.google&&window.google.script)){window.google={script:{run:(function(){
+  function mk(ok,fail){return new Proxy({},{get(_,fn){if(fn==='withSuccessHandler')return f=>mk(f,fail);if(fn==='withFailureHandler')return f=>mk(ok,f);
+    return (...args)=>{fetch(window.API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,args})})
+      .then(r=>{if(!r.ok)throw new Error('เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ (HTTP '+r.status+')');return r.text()})
+      .then(t=>{let x;try{x=JSON.parse(t)}catch(e){throw new Error('เซิร์ฟเวอร์ตอบกลับไม่ถูกต้อง — ตรวจว่า deploy.bat อัปเดตเว็บแอปแล้ว')}if(x&&x.__err)throw new Error(x.__err);ok&&ok(x.r)})
+      .catch(e=>{if(fail)fail(e);else console.error(e)})}}})}
+  return mk(null,null)})()}}}
+const GAS=!!(window.google&&google.script&&google.script.run);
+const JP=x=>typeof x==='string'?JSON.parse(x):x;
+/* ---------- team-password login (Apps Script only) ---------- */
+let TOKEN='';try{TOKEN=localStorage.getItem('rfu-token')||''}catch(e){}
+const setToken=t=>{TOKEN=t||'';try{if(t)localStorage.setItem('rfu-token',t);else localStorage.removeItem('rfu-token')}catch(e){}};
+// call a server function with the login token; an expired login shows the sign-in screen
+function srv(fn,args,ok,fail,onAuth){google.script.run.withSuccessHandler(r=>{let x=r;try{x=JP(r)}catch(e){}if(x&&x.auth===false){setToken('');if(onAuth)onAuth();showLogin('หมดเวลาการเข้าสู่ระบบ กรุณาใส่รหัสผ่านอีกครั้ง');return}ok&&ok(x)})
+  .withFailureHandler(e=>{if(fail)fail(e);else toast('ผิดพลาด: '+(e&&e.message||e))})[fn](TOKEN,...args)}
+let loginShown=false,lastLoginName='';
+function showLogin(msg){loginShown=true;$('#tabs').innerHTML='';const el=$('#sync');if(el){el.textContent='ยังไม่ได้เข้าสู่ระบบ';el.className='demo s-warn'}
+  let nm=lastLoginName;if(!nm)try{nm=localStorage.getItem('rfu-name')||''}catch(e){}
+  $('#main').innerHTML=`<section class="panel" style="max-width:420px;margin:6vh auto 0;width:100%"><div class="panel-h"><h2>เข้าสู่ระบบ</h2></div><form class="panel-b" id="loginf" autocomplete="on">
+    ${msg?`<div class="err">${esc(msg)}</div>`:''}
+    <label class="field"><span class="lbl req">ชื่อผู้ใช้งาน</span><input class="inp" id="lg-name" autocomplete="name" value="${esc(nm)}" placeholder="เช่น พยาบาลวิจัย สมศรี" required></label>
+    <label class="field"><span class="lbl req">รหัสผ่านทีม</span><input class="inp" id="lg-pw" type="password" autocomplete="current-password" required></label>
+    <button class="btn primary lg" type="submit" style="justify-content:center">เข้าสู่ระบบ</button>
+    <p class="small muted" style="margin:0">ชื่อผู้ใช้งานจะถูกบันทึกในประวัติการแก้ไข (ชีต Log) · รหัสผ่านทีมขอได้จากเจ้าของระบบ</p></form></section>`;
+  const f=$('#loginf');(nm?$('#lg-pw'):$('#lg-name')).focus();
+  f.onsubmit=ev=>{ev.preventDefault();const b=f.querySelector('button');b.disabled=true;b.textContent='กำลังตรวจสอบ…';const name=$('#lg-name').value.trim(),pw=$('#lg-pw').value;lastLoginName=name;
+    google.script.run.withSuccessHandler(r=>{r=JP(r);if(r.error){showLogin(r.error);return}try{localStorage.setItem('rfu-name',r.name)}catch(e){}setToken(r.token);loginShown=false;loadDb()})
+      .withFailureHandler(e=>showLogin('เชื่อมต่อไม่สำเร็จ: '+(e&&e.message||e))).login(name,pw)}}
+function loadDb(){setSync('load');$('#main').innerHTML='<div class="empty" style="padding:80px">กำลังโหลดข้อมูลจาก Google Sheets…</div>';
+  srv('getDb',[''],nd=>{db=nd;setSync('ok');pickDashDate();route();if(pend)flush()},err=>{$('#main').innerHTML=`<div class="empty" style="padding:60px">โหลดข้อมูลไม่สำเร็จ: ${esc(err&&err.message||err)}</div>`})}
+function doLogout(){srv('logout',[],()=>{});setToken('');db=null;showLogin('')}
+let pend=null,flushT=null,syncing=false,lastSync='',dirtyRender=false;
+function blankPend(){return {patients:{},projects:{},doctors:{},settings:{},del:{patients:[],projects:[],doctors:[]}}}
+function save(ch,delay){
+  if(!GAS){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}return}
+  if(!ch)return;pend=pend||blankPend();
+  (ch.patients||[]).forEach(x=>pend.patients[x.id]=x);(ch.projects||[]).forEach(x=>pend.projects[x.id]=x);(ch.doctors||[]).forEach(x=>pend.doctors[x.id]=x);
+  Object.assign(pend.settings,ch.settings||{});
+  ['patients','projects','doctors'].forEach(k=>(ch.del&&ch.del[k]||[]).forEach(id=>{pend.del[k].push(id);delete pend[k][id]}));
+  setSync('wait');clearTimeout(flushT);flushT=setTimeout(flush,delay||0);
+}
+function typing(){const a=document.activeElement;return !!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.type!=='checkbox')||!!$('#modal-root').innerHTML||!!tdState}
+function applyPend(){if(!pend)return;['patients','projects','doctors'].forEach(k=>{Object.values(pend[k]).forEach(x=>{const i=db[k].findIndex(y=>y.id===x.id);if(i>=0)db[k][i]=x;else db[k].push(x)});pend.del[k].forEach(id=>db[k]=db[k].filter(y=>y.id!==id))});Object.assign(db,pend.settings)}
+function gotDb(nd,silent){db=nd;applyPend();if(silent&&typing()){dirtyRender=true;return}dirtyRender=false;render()}
+function flush(){
+  if(!pend)return;if(syncing){flushT=setTimeout(flush,400);return}
+  const p=pend;pend=null;syncing=true;setSync('saving');
+  const payload=JSON.parse(JSON.stringify({patients:Object.values(p.patients),projects:Object.values(p.projects),doctors:Object.values(p.doctors),settings:p.settings,del:p.del}));
+  srv('applyChanges',[payload],res=>{syncing=false;if(res&&res.error){toast(res.error);setSync('error')}else setSync('ok');if(res&&res.db)gotDb(res.db,true)},
+    err=>{syncing=false;setSync('error');toast('บันทึกไม่สำเร็จ: '+(err&&err.message||err)+' — โหลดข้อมูลล่าสุดแล้ว');reload()},
+    ()=>{syncing=false;if(!pend)pend=p;else ['patients','projects','doctors'].forEach(k=>{for(const id in p[k])if(!(id in pend[k]))pend[k][id]=p[k][id]})});
+}
+function reload(silent){if(!GAS){render();return}if(!TOKEN||loginShown)return;srv('getDb',[silent&&db?db.ver:''],nd=>{if(nd&&nd.same){if(!silent)setSync('ok');if(!silent)render();return}gotDb(nd,silent);if(!silent)setSync('ok')},err=>{setSync('error');toast('โหลดข้อมูลไม่สำเร็จ: '+(err&&err.message||err))})}
+function setSync(st){const el=$('#sync');if(!el)return;if(st==='ok'){const d=new Date();lastSync=`${pad(d.getHours())}:${pad(d.getMinutes())}`}
+  const T={ok:['บันทึกลง Google Sheets แล้ว '+lastSync,'ok'],wait:['มีการแก้ไขรอบันทึก…','info'],saving:['กำลังบันทึก…','info'],error:['บันทึกไม่สำเร็จ','warn'],load:['กำลังโหลดข้อมูล…','info']}[st];
+  el.textContent=T[0];el.className='demo s-'+T[1];saveBar(st)}
+// big status bar while saving: stays until Google Sheets confirms the save
+let saveShown=false,saveHideT=null;
+function saveBar(st){let b=document.getElementById('savebar');if(!b){b=document.createElement('div');b.id='savebar';b.setAttribute('role','status');b.setAttribute('aria-live','polite');document.body.appendChild(b)}
+  if(st==='wait'||st==='saving'){clearTimeout(saveHideT);saveShown=true;b.className='sb on';b.innerHTML='<i class="sp"></i>กำลังบันทึก… กรุณารอสักครู่';return}
+  if(st==='ok'&&saveShown){if(pend||syncing)return;clearTimeout(saveHideT);saveShown=false;b.className='sb on ok';b.textContent='✓ บันทึกสำเร็จ';saveHideT=setTimeout(()=>{b.className='sb'},1800);return}
+  if(st==='error'){clearTimeout(saveHideT);saveShown=false;b.className='sb on err';b.textContent='✗ บันทึกไม่สำเร็จ — ตรวจสอบอินเทอร์เน็ตแล้วลองอีกครั้ง';saveHideT=setTimeout(()=>{b.className='sb'},6000)}}
+window.addEventListener('beforeunload',ev=>{if(GAS&&(pend||syncing)){ev.preventDefault();ev.returnValue=''}});
+function load(){try{const s=localStorage.getItem(KEY);if(s)return JSON.parse(s)}catch(e){}return null}
+const doc=id=>db.doctors.find(d=>d.id===id);
+const proj=id=>db.projects.find(p=>p.id===id);
+const drName=id=>doc(id)?'อ.'+doc(id).name:'(ไม่ระบุแพทย์)';
+
+function seed(){
+  const T=TODAY;
+  const doctors=[{id:'d1',name:'ธนกร วงศ์สวัสดิ์',day:1,days:[1]},{id:'d2',name:'ปวีณา ศรีสุข',day:2,days:[2]},{id:'d3',name:'ภาคิน เจริญรัตน์',day:3,days:[3,5]},{id:'d4',name:'ชลธิชา อินทรสมบัติ',day:4,days:[4]}];
+  const projects=[{id:'pA',code:'WRIST',name:'ผลการผ่าตัดกระดูกข้อมือหักด้วยแผ่นโลหะ',refType:'วันผ่าตัด',weeks:[2,6,12,24,52]},{id:'pB',code:'TKA-REHAB',name:'ฟื้นฟูหลังผ่าตัดเปลี่ยนข้อเข่าเทียม',refType:'วันผ่าตัด',weeks:[1,4,8,12]},{id:'pC',code:'PRP-ELBOW',name:'ฉีด PRP ในเอ็นข้อศอกอักเสบ',refType:'วันฉีดยา',weeks:[2,3,6,9,18]}];
+  const P=[['0045821','นายประเสริฐ บุญมา','081-234-5671'],['0103377','นางสาวกมลวรรณ ศรีวงศ์','089-110-2384'],['0007719','นายวีระพงษ์ แสงทอง','086-552-1190'],['0268450','นางสุดารัตน์ พรหมมา','092-781-3345'],['0039102','นายอนุชา เพชรรัตน์','081-903-4471'],['0451286','นางสาวณัฐธิดา จันทร์หอม','095-226-8810'],['0000842','นายสมศักดิ์ มีสุข','087-640-2219'],['0310765','นางบุษบา ทองคำ','084-337-9052'],['0088213','นายกิตติพัฒน์ อ่อนละมัย','063-418-7726'],['1204536','นางพรทิพย์ สุวรรณรัตน์','082-559-1047']];
+  // [patient index, project, owner doctor, reference-date offset in days]
+  const E=[[0,'pA','d1',-42],[0,'pC','d3',-30],[1,'pA','d1',-84],[2,'pA','d4',-14],[3,'pB','d2',-28],[4,'pB','d2',-56],[5,'pC','d3',-21],[6,'pC','d1',-63],[7,'pA','d4',-100],[8,'pB','d2',-53],[9,'pC','d3',-11]];
+  const cnt={};
+  const patients=P.map((p,i)=>({id:'pt'+(i+1),hn:p[0],name:p[1],phone:p[2],enr:[]}));
+  E.forEach(([pi,pid,did,ref])=>{const pr=projects.find(x=>x.id===pid);cnt[pid]=(cnt[pid]||0)+1;const r=addDays(T,ref);
+    patients[pi].enr.push({id:uid('e'),projectId:pid,subjectId:String(cnt[pid]).padStart(3,'0'),doctorId:did,refDate:r,visits:pr.weeks.map((w,j)=>{const dt=snapDay(addDays(r,w*7),daysOf(doctors.find(x=>x.id===did)));return {date:dt,done:dt<T&&!(pi===7&&j===2)}})})});
+  return {v:1,attended:true,plans:true,days:true,seedDate:T,unit:'หน่วยวิจัยออร์โธปิดิกส์ (ตัวอย่าง)',includeToday:false,doctors,projects:projects.map(({weeks,...p})=>({...p,plan:weeks.map(n=>({n,u:'w'}))})),patients};
+}
+
+/* ---------- visit plan ---------- */
+const UNIT={d:['วัน',1],w:['สัปดาห์',7],m:['เดือน',30]};
+const DAYF=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];const DAYS=['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'];
+const dow=s=>parseD(s).getDay();
+// move a date to the nearest clinic weekday of the doctor (at most 3 days earlier or later)
+// move a date to the nearest clinic day (days = number or array of weekdays), at most 3 days earlier or later
+function snapDay(date,days){if(!date||days==null||days==='')return date;const arr=(Array.isArray(days)?days:String(days).split(',')).filter(x=>x!==''&&x!=null).map(Number);if(!arr.length)return date;
+  let best=null;arr.forEach(day=>{let d=(day-dow(date)+7)%7;if(d>3)d-=7;if(best==null||Math.abs(d)<Math.abs(best)||(Math.abs(d)===Math.abs(best)&&d>best))best=d});return addDays(date,best)}
+const WD=k=>k>=1&&k<=5;const daysOf=d=>{if(!d)return [];let a=Array.isArray(d.days)&&d.days.length?d.days.map(Number):(d.day!=null&&d.day!==''?[Number(d.day)]:[]);a=a.filter(WD);return [...new Set(a)].sort((x,y)=>x-y)};
+const docDays=id=>daysOf(doc(id));
+const docDay=id=>{const a=docDays(id);return a.length?a:null};
+const daysText=a=>a&&a.length?a.map(k=>DAYF[k]).join(', '):'—';
+const anchorFor=day=>{let a='2026-01-04';return addDays(a,Number(day))}; // 2026-01-04 is a Sunday
+function snapEnr(e){let n=0;const day=docDay(e.doctorId);if(day==null)return 0;e.visits.forEach(v=>{if(!v.done&&v.date){const s2=snapDay(v.date,day);if(s2!==v.date){v.date=s2;n++}}});return n}
+const planDays=v=>Math.round(Number(v.n)*UNIT[v.u||'w'][1]);
+const planText=v=>`${v.n} ${UNIT[v.u||'w'][0]}`;
+const refLabel=pid=>proj(pid)?.refType||'วันอ้างอิง';
+function calcVisits(e){const pr=proj(e.projectId);if(!pr||!e.refDate||!pr.plan?.length)return false;const day=docDay(e.doctorId);
+  const old=e.visits||[];
+  e.visits=pr.plan.slice(0,MAXV).map((v,j)=>old[j]&&(old[j].done||(!old[j].date&&old[j].note))?{...old[j]}:{date:snapDay(addDays(e.refDate,planDays(v)),day),done:false,note:old[j]?.note||''});
+  return true}
+
+/* ---------- next F/u ---------- */
+/* ---------- enrollment status ---------- */
+const STOPPED={withdrawn:'ถอนตัว',lost:'ขาดการติดต่อ'};
+const STLAB={active:'กำลังติดตาม',complete:'ครบแล้ว',withdrawn:'ถอนตัว',lost:'ขาดการติดต่อ'};
+const isStopped=e=>!!STOPPED[e&&e.status];
+const enrStatus=e=>isStopped(e)?e.status:(e.visits.some(v=>v.date)&&!e.visits.some(v=>v.date&&!v.done)?'complete':'active');
+const stChip=e=>{const s=enrStatus(e);return s==='active'?'':`<span class="stchip st-${s}">${STLAB[s]}</span>`};
+// visits that were due but not marked as attended (volunteer still being followed)
+const missedOf=e=>isStopped(e)?[]:e.visits.map((v,j)=>({v,j})).filter(x=>x.v.date&&!x.v.done&&x.v.date<TODAY);
+function nextFu(e,fromDate,inclusive){
+  if(isStopped(e))return null;
+  return e.visits.filter(v=>!v.done).map(v=>v.date).filter(d=>d&&(inclusive?d>=fromDate:d>fromDate)).sort()[0]||null;
+}
+function fuText(e,fromDate,inclusive){if(isStopped(e))return STLAB[e.status];const n=nextFu(e,fromDate,inclusive);if(n)return fmtD(n);return e.visits.some(v=>v.date)?'ไม่มีนัดถัดไป':'ยังไม่กำหนดนัด'}
+
+/* ---------- state & routing ---------- */
+const state={tab:'dash',q:'',pj:{id:'',q:'',doctor:'',show:'all'},dash:{date:TODAY,doctor:'',project:'',auto:false},scan:{text:'',ran:false,hns:[],matches:[],missing:[],date:TODAY,split:false,skip:{},status:'',pct:0}};
+const TICON={missed:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2M4 4l3 3"/>',projects:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M8 13h8M8 16h5"/>',dash:'<path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-3H4zM14 4v3h6V4z"/>',patients:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2 .6 3.2 2.6 3.5 5.5"/>',scan:'<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M7 9v6M10 9v6M13 9v6M17 9v6"/>',setup:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>'};
+const tic=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TICON[k]}</svg>`;
+const TABS=[['dash','ภาพรวมรายวัน'],['missed','ขาดนัด'],['projects','โครงการ'],['patients','อาสาสมัครและวันนัด'],['scan','สแกนรายชื่อ / พิมพ์'],['setup','ตั้งค่า']];
+function pickDashDate(){if(!db||apptsOn(TODAY).length)return;for(let i=1;i<=7;i++){const d=addDays(TODAY,i);if(apptsOn(d).length){state.dash.date=d;state.dash.auto=true;return}}}
+function route(){const h=location.hash.slice(1);const old=state.tab;state.tab=TABS.some(t=>t[0]===h)?h:'dash';render();if(old!==state.tab)try{window.scrollTo(0,0)}catch(e){}}
+// keep the page and inner scroll boxes where they were when the page is redrawn
+const SCR='.mx-wrap,.up-list,.tw,.list,.paper-wrap,.modal-bg';
+function snapView(){const o={x:window.scrollX,y:window.scrollY,els:[],f:null};document.querySelectorAll(SCR).forEach((el,i)=>{if(el.scrollTop||el.scrollLeft)o.els.push([el.className,i,el.scrollTop,el.scrollLeft])});
+  const a=document.activeElement;if(a&&a.dataset&&a.dataset.act){const k=['act','p','e','v','id','j'].filter(x=>a.dataset[x]!=null).map(x=>`[data-${x}="${CSS.escape(a.dataset[x])}"]`).join('');o.f=k}return o}
+function restoreView(o){const all=document.querySelectorAll(SCR);o.els.forEach(([c,i,t,l])=>{const el=all[i];if(el&&el.className===c){el.scrollTop=t;el.scrollLeft=l}});window.scrollTo(o.x,o.y);
+  if(o.f){const el=document.querySelector(o.f);if(el)try{el.focus({preventScroll:true})}catch(e){}}}
+function render(){
+  if(!db)return; // not signed in yet
+  const view=snapView();
+  const nMiss=db?missedList().length:0;$('#tabs').innerHTML=TABS.map(([k,t])=>`<a href="#${k}" class="${state.tab===k?'on':''}">${tic(k)}<span>${t}</span>${k==='missed'&&nMiss?`<i class="tbadge">${nMiss}</i>`:''}</a>`).join('');const un=$('#unit-name');if(un&&db)un.textContent=db.unit||'';
+  const ae=document.activeElement,id=ae&&ae.id&&$('#main').contains(ae)?ae.id:null;let ss=null;try{ss=ae.selectionStart}catch(e){}
+  $('#main').innerHTML=(state.tab==='dash'?pageDash:state.tab==='missed'?pageMissed:state.tab==='projects'?pageProjects:state.tab==='scan'?pageScan:state.tab==='setup'?pageSetup:pagePatients)();
+  if(id){const el=document.getElementById(id);if(el){el.focus();try{if(ss!=null)el.setSelectionRange(ss,ss)}catch(e){}}}
+  if(state.tab==='scan')bindScan();
+  if(state.tab==='dash')bindDash();
+  if(state.tab==='projects')bindProjects();
+  if(state.tab==='missed')bindMissed();
+  restoreView(view);
+  const rf=$('#restore-file');if(rf)rf.onchange=()=>{if(rf.files[0])importBackup(rf.files[0]);rf.value=''};
+  const xf=$('#import-xlsx');if(xf)xf.onchange=()=>{if(xf.files[0])importExcel(xf.files[0]);xf.value=''};
+}
+
+const FULAB={next:' · นัดที่จะมา',fu:' · F&#47;u ถัดไป'};
+const AVC=['#0a5ea8','#0b8a84','#7a4fd1','#c2410c','#0f766e','#be185d','#4d7c0f'];
+function avatar(n){return ''} // initials circle removed
+// order by project code, then participant ID (natural order: 2 before 10), then HN
+const natCmp=(a,b)=>String(a||'').localeCompare(String(b||''),'th',{numeric:true,sensitivity:'base'});
+const byProjId=(ea,eb)=>natCmp(proj(ea.projectId)?.code,proj(eb.projectId)?.code)||(ea.subjectId?0:1)-(eb.subjectId?0:1)||natCmp(ea.subjectId,eb.subjectId);
+const firstEnr=p=>p.enr.slice().sort(byProjId)[0];
+// same volunteer (HN) under the same doctor → one entry, projects listed together
+function mergeHN(items){const out=[],at={};items.forEach(it=>{const k=it.p.id;if(k in at){const o=out[at[k]];o.es.push(it.e);if(it.j!=null)o.js.push(it.j);if(it.how==='zero')o.how='zero'}else{at[k]=out.length;out.push({...it,es:[it.e],js:it.j!=null?[it.j]:[]})}});return out}
+const projLabel=(es,js)=>es.map((e,i)=>`${proj(e.projectId)?.code||''} ID ${e.subjectId||'—'}${js&&js[i]!=null?` · Visit ${js[i]+1}`:''}`).join(', ');
+function fuLabel(es,date,incl){const t=es.map(e=>fuText(e,date,incl));if(t.every(x=>x===t[0]))return t[0];return es.map((e,i)=>`${proj(e.projectId)?.code||''} ${t[i]}`).join(' · ')}
+/* ---------- page: daily dashboard ---------- */
+/* ---------- page: missed appointments ---------- */
+function missedList(f={}){const out=[];db.patients.forEach(p=>p.enr.forEach(e=>{const ms=missedOf(e);if(!ms.length)return;
+  if(f.doctor&&e.doctorId!==f.doctor)return;if(f.project&&e.projectId!==f.project)return;out.push({p,e,ms,first:ms[0].v.date})}));
+  return out.sort((a,b)=>a.first.localeCompare(b.first)||byProjId(a.e,b.e))}
+function pageMissed(){const f=state.missed||(state.missed={doctor:'',project:'',q:''});const q=f.q.trim().toLowerCase();
+  let list=missedList(f);if(q)list=list.filter(x=>x.p.hn.includes(q)||x.p.name.toLowerCase().includes(q)||String(x.e.subjectId).toLowerCase().includes(q));
+  const daysAgo=d=>Math.round((parseD(TODAY)-parseD(d))/864e5);
+  return `<div class="head"><div><h1>ขาดนัด / ยังไม่ได้บันทึกว่ามา</h1><p>อาสาสมัครที่เลยวันนัดแล้วแต่ยังไม่ได้ติ๊กว่ามา เรียงจากที่เลยมานานที่สุด — ไม่รวมคนที่ถอนตัวหรือขาดการติดต่อ</p></div></div>
+  <section class="panel"><div class="panel-b"><div class="row">
+    <input class="inp" id="mq" style="max-width:300px" placeholder="ค้นหา HN / ชื่อ / ID" value="${esc(f.q)}" aria-label="ค้นหา">
+    <select class="inp" id="mdoc" style="width:auto;min-width:200px" aria-label="แพทย์"><option value="">แพทย์ทุกท่าน</option>${db.doctors.map(d=>`<option value="${d.id}" ${d.id===f.doctor?'selected':''}>อ.${esc(d.name)}</option>`).join('')}</select>
+    <select class="inp" id="mproj" style="width:auto;min-width:160px" aria-label="โครงการ"><option value="">ทุกโครงการ</option>${db.projects.map(x=>`<option value="${x.id}" ${x.id===f.project?'selected':''}>${esc(x.code)}</option>`).join('')}</select>
+    <span class="chip warn">${list.length} คน</span></div></div>
+  <div class="tw"><table class="t resp"><thead><tr><th>HN</th><th>ชื่อ–นามสกุล</th><th>เบอร์โทร</th><th>โครงการ · ID</th><th>Visit ที่ขาด (กดเมื่อมาแล้ว)</th><th>เลยมา</th><th>นัดถัดไป</th><th></th></tr></thead><tbody>
+  ${list.length?list.map(x=>`<tr class="mrow"><td data-label="HN"><span class="hn">${esc(x.p.hn)}</span></td>
+    <td data-label="ชื่อ–นามสกุล"><b>${esc(x.p.name)}</b>${x.p.note?`<div class="pnote">📝 ${esc(x.p.note)}</div>`:''}</td>
+    <td data-label="เบอร์โทร" class="nowrap">${esc(x.p.phone||'—')}</td>
+    <td data-label="โครงการ · ID"><span class="tag">${esc(proj(x.e.projectId)?.code||'?')}</span> ID ${esc(x.e.subjectId||'—')}<div class="small muted">${esc(drName(x.e.doctorId))}</div></td>
+    <td data-label="Visit ที่ขาด"><div class="vchips">${x.ms.map(m=>`<button class="vchip miss" data-act="togv" data-p="${x.p.id}" data-e="${x.e.id}" data-v="${m.j}" title="กดเพื่อบันทึกว่ามาแล้ว"><small>V${m.j+1}</small>${beDMY(m.v.date)}</button>`).join('')}</div></td>
+    <td data-label="เลยมา"><span class="odays">${daysAgo(x.first)} วัน</span></td>
+    <td data-label="นัดถัดไป" class="nowrap">${fuText(x.e,TODAY,true)}</td>
+    <td class="act nowrap"><button class="btn sm" data-act="edit" data-id="${x.p.id}">แก้ไข / เลื่อนนัด</button> <button class="btn sm" data-act="markst" data-p="${x.p.id}" data-e="${x.e.id}" data-v="lost">ขาดการติดต่อ</button></td></tr>`).join('')
+   :'<tr><td colspan="8" class="empty">ไม่มีอาสาสมัครที่ขาดนัด 🎉</td></tr>'}</tbody></table></div></section>`}
+function bindMissed(){const f=state.missed;const q=$('#mq');if(q)q.oninput=()=>{f.q=q.value;render()};
+  const d=$('#mdoc');if(d)d.onchange=()=>{f.doctor=d.value;render()};const pr=$('#mproj');if(pr)pr.onchange=()=>{f.project=pr.value;render()}}
+function apptsOn(date,f={}){
+  const out=[];
+  db.patients.forEach(p=>p.enr.forEach(e=>e.visits.forEach((v,j)=>{if(v.date!==date)return;
+    if(f.doctor&&e.doctorId!==f.doctor)return;if(f.project&&e.projectId!==f.project)return;if(isStopped(e)&&!v.done)return;
+    out.push({p,e,v,j,st:v.done?'done':(date<TODAY?'miss':'wait')})})));
+  return out.sort((a,b)=>drName(a.e.doctorId).localeCompare(drName(b.e.doctorId),'th')||byProjId(a.e,b.e)||natCmp(a.p.hn,b.p.hn));
+}
+const STX={done:['มาแล้ว','ok'],wait:['รอมา','info'],miss:['ไม่มาตามนัด','warn']};
+function pageDash(){
+  const f=state.dash;const list=apptsOn(f.date,f);
+  const n={all:list.length,done:list.filter(x=>x.st==='done').length,wait:list.filter(x=>x.st==='wait').length,miss:list.filter(x=>x.st==='miss').length};
+  const pct=n.all?Math.round(n.done/n.all*100):0;
+  const ws=addDays(f.date,-((dow(f.date)+6)%7));const week=[0,1,2,3,4].map(i=>{const d=addDays(ws,i);return {d,c:apptsOn(d,f).length}});const mx=Math.max(1,...week.map(w=>w.c));
+  const groups={};list.forEach(x=>(groups[x.e.doctorId]=groups[x.e.doctorId]||[]).push(x));
+  const docsToday=db.doctors.filter(d=>daysOf(d).includes(dow(f.date)));
+  return `<section class="hero"><div class="hero-in"><div><div class="hero-eyebrow">ภาพรวม F/u รายวัน</div><h1>วัน${DAYF[dow(f.date)]}ที่ ${parseD(f.date).getDate()} ${TH_MF[parseD(f.date).getMonth()]} ${parseD(f.date).getFullYear()+543}</h1>
+      <p>${state.dash.auto&&f.date!==TODAY?'<span class="hero-note">วันนี้ไม่มีนัด จึงแสดงวันนัดถัดไป</span> ':''}${n.all?`มีอาสาสมัครนัดติดตาม <b>${n.all}</b> ราย · แพทย์ออกตรวจ ${docsToday.map(d=>'อ.'+esc(d.name)).join(', ')||'—'}`:(docsToday.length?'ยังไม่มีอาสาสมัครนัดในวันนี้':'วันนี้ไม่มีแพทย์ออกตรวจ')}</p></div>
+    <div class="row"><button class="btn hero-btn" data-act="dprint" ${n.all?'':'disabled'}>พิมพ์รายชื่อ${f.date===TODAY?'วันนี้':'วันที่เลือก'}</button><a class="btn hero-btn solid" href="#scan">สแกนรายชื่อ</a></div></div></section>
+  <section class="panel"><div class="panel-b dash-filters">
+    <div class="row" style="gap:6px"><button class="btn" data-act="dshift" data-n="-7" aria-label="สัปดาห์ก่อน">«</button><button class="btn" data-act="dshift" data-n="-1" aria-label="วันก่อน">‹</button>
+      <div style="min-width:200px">${tdate('id="ddate"',f.date,null,'inp')}</div>
+      <button class="btn" data-act="dshift" data-n="1" aria-label="วันถัดไป">›</button><button class="btn" data-act="dshift" data-n="7" aria-label="สัปดาห์ถัดไป">»</button><button class="btn ${f.date===TODAY?'primary':''}" data-act="dtoday">วันนี้</button></div>
+    <div class="row"><select class="inp" id="ddoc" style="width:auto;min-width:200px" aria-label="แพทย์"><option value="">แพทย์ทุกท่าน</option>${db.doctors.map(d=>`<option value="${d.id}" ${d.id===f.doctor?'selected':''}>อ.${esc(d.name)} (${daysText(daysOf(d))})</option>`).join('')}</select>
+      <select class="inp" id="dproj" style="width:auto;min-width:180px" aria-label="โครงการ"><option value="">ทุกโครงการ</option>${db.projects.map(x=>`<option value="${x.id}" ${x.id===f.project?'selected':''}>${esc(x.code)}</option>`).join('')}</select></div>
+  </div></section>
+  <div class="kpis">
+    <div class="kpi"><span class="ki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v3M17 3v3M4 8h16"/><rect x="4" y="5" width="16" height="15" rx="3"/></svg></span><span class="kl">นัด F/u ${f.date===TODAY?'วันนี้':'วันที่เลือก'}</span><span class="kv">${n.all}</span><span class="ks">${DAYF[dow(f.date)]} ${fmtD(f.date)}</span></div>
+    <div class="kpi k-ok"><span class="ki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></span><span class="kl">มาแล้ว</span><span class="kv">${n.done}</span><span class="kbar"><i style="width:${pct}%"></i></span><span class="ks">${pct}% ของนัดทั้งหมด</span></div>
+    <div class="kpi k-info"><span class="ki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="kl">รอมา</span><span class="kv">${n.wait}</span><span class="ks">${f.date<TODAY?'—':'ยังไม่บันทึกว่ามา'}</span></div>
+    <div class="kpi k-warn"><span class="ki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17v.5"/></svg></span><span class="kl">ไม่มาตามนัด</span><span class="kv">${n.miss}</span><span class="ks">${f.date<TODAY?'เลยวันนัดแล้ว':'นับเมื่อเลยวันนัด'}</span></div>
+  </div>
+  <section class="panel"><div class="panel-h"><h2>นัดตลอดสัปดาห์</h2><span class="small muted">กดที่วันเพื่อดูรายชื่อ</span></div><div class="panel-b"><div class="week">
+    ${week.map(w=>`<button class="wday ${w.d===f.date?'on':''} ${w.d===TODAY?'today':''}" data-act="dpick" data-d="${w.d}"><span class="wd">${DAYS[dow(w.d)]}</span><span class="wn">${parseD(w.d).getDate()}</span><span class="wbar"><i style="height:${w.c?Math.max(12,w.c/mx*100):0}%"></i></span><b>${w.c||'–'}</b><span class="wdoc">${db.doctors.filter(d=>daysOf(d).includes(dow(w.d))).map(d=>'อ.'+esc(d.name.split(' ')[0])).join(', ')||'ไม่มีแพทย์ออกตรวจ'}</span></button>`).join('')}
+  </div></div></section>
+  ${n.all?Object.keys(groups).map(did=>{const g=groups[did];const gd=g.filter(x=>x.st==='done').length;
+    return `<section class="panel"><div class="panel-h"><h2>${esc(drName(did))}</h2><span class="row small"><span class="chip ok">มาแล้ว ${gd}/${g.length}</span></span></div>
+    <div class="tw"><table class="t resp"><thead><tr><th>#</th><th>HN</th><th>ชื่อ–นามสกุล</th><th>โครงการ (ID)</th><th>Visit</th><th>เบอร์โทร</th><th>สถานะ</th><th></th></tr></thead><tbody>
+    ${g.map((x,i)=>`<tr class="${x.st==='done'?'row-done':''}"><td class="inl" data-label="#">${i+1}.</td><td class="inl" data-label="HN"><span class="hn">${esc(x.p.hn)}</span></td><td class="inl" data-label="ชื่อ"><span class="person">${avatar(x.p.name)}<b>${esc(x.p.name)}</b></span></td>
+      <td data-label="โครงการ (ID)"><span class="tag">${esc(proj(x.e.projectId)?.code||'')}</span> ID ${esc(x.e.subjectId||'—')}</td><td data-label="Visit">Visit ${x.j+1} <span class="small muted">/ ${x.e.visits.length}</span></td><td class="small nowrap" data-label="เบอร์โทร">${esc(x.p.phone||'—')}</td>
+      <td data-label="สถานะ"><span class="chip ${STX[x.st][1]}">${x.st==='done'?'✓ ':''}${STX[x.st][0]}</span></td>
+      <td class="act nowrap"><button class="btn sm ${x.st==='done'?'':'primary'}" data-act="togv" data-p="${x.p.id}" data-e="${x.e.id}" data-v="${x.j}">${x.st==='done'?'ยกเลิกมาแล้ว':'บันทึกมาแล้ว'}</button> <button class="btn sm" data-act="edit" data-id="${x.p.id}">แก้ไข</button></td></tr>`).join('')}
+    </tbody></table></div></section>`}).join('')
+  :`<section class="panel"><div class="empty">ไม่มีนัด F/u ใน${DAYF[dow(f.date)]}ที่ ${fmtD(f.date)}${docsToday.length?'':` — วัน${DAYF[dow(f.date)]}ไม่มีแพทย์ออกตรวจ`}${(()=>{for(let i=1;i<=90;i++){const d=addDays(f.date,i);const c=apptsOn(d,f).length;if(c)return `<div style="margin-top:10px"><button class="btn primary" data-act="dpick" data-d="${d}">ไปวันนัดถัดไป: ${DAYS[dow(d)]} ${fmtD(d)} (${c} ราย)</button></div>`}return ''})()}</div></section>`}`;
+}
+function bindDash(){const d=$('#ddate');if(d)d.onchange=()=>{state.dash.date=d.value||TODAY;render()};
+  $('#ddoc').onchange=e=>{state.dash.doctor=e.target.value;render()};$('#dproj').onchange=e=>{state.dash.project=e.target.value;render()}}
+function dashSheet(){const f=state.dash;const list=apptsOn(f.date,f);const g={};list.forEach(x=>(g[x.e.doctorId]=g[x.e.doctorId]||[]).push(x));
+  return `<div class="sheet"><div class="sheet-top"><span>${esc(db.unit)}</span><span>นัด F/u วัน${DAYF[dow(f.date)]}ที่ ${fmtD(f.date)}</span></div>
+  ${Object.keys(g).map((did,gi)=>`<section class="dbox"><h3>อาสาสมัครโครงการวิจัย ${esc(drName(did))}</h3><ol>${mergeHN(g[did]).map(x=>`<li><div class="l1"><b>${esc(x.p.name)}</b> (${esc(projLabel(x.es,x.js))})</div><div class="l2"><span class="hn">HN${esc(x.p.hn)}</span><span>☐ มาแล้ว</span></div></li>`).join('')}</ol></section>`).join('')}</div>`}
+
+/* ---------- page: projects ---------- */
+function projStats(pid){
+  const enr=[];db.patients.forEach(p=>p.enr.forEach(e=>{if(e.projectId===pid)enr.push({p,e})}));
+  let total=0,done=0,miss=0,due=0,soon=0;const soonEnd=addDays(TODAY,30);
+  enr.forEach(({e})=>e.visits.forEach(v=>{if(!v.date)return;if(isStopped(e)&&!v.done)return;total++;if(v.done)done++;if(v.date<=TODAY)due++;if(!v.done&&v.date<TODAY)miss++;if(!v.done&&v.date>=TODAY&&v.date<=soonEnd)soon++}));
+  const cnt=s=>enr.filter(({e})=>enrStatus(e)===s).length;
+  const finished=cnt('complete'),withdrawn=cnt('withdrawn'),lost=cnt('lost');
+  const rate=due?Math.round(done/due*100):null;
+  const retention=enr.length?Math.round((enr.length-withdrawn-lost)/enr.length*100):null;
+  return {enr,total,done,miss,due,soon,finished,withdrawn,lost,retention,rate,active:cnt('active')};
+}
+function ring(pct,size=58){const r=(size-8)/2,c=2*Math.PI*r,off=c*(1-(pct||0)/100);
+  return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--surface-2)" stroke-width="7"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="var(--ok)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" transform="rotate(-90 ${size/2} ${size/2})"/><text x="50%" y="53%" text-anchor="middle" dominant-baseline="middle" font-size="${size>70?17:13.5}" font-weight="700" fill="var(--ink)">${pct==null?'–':pct+'%'}</text></svg>`}
+function pageProjects(){
+  const pid=state.pj.id;if(pid&&proj(pid))return pageProject(pid);
+  const cards=db.projects.map(p=>{const st=projStats(p.id);const docs=[...new Set(st.enr.map(x=>x.e.doctorId))].map(id=>drName(id));
+    return `<button class="pcard" data-act="openpj" data-id="${p.id}">
+      <div class="pc-top"><div style="min-width:0"><span class="tag">${esc(p.code)}</span><h3>${esc(p.name)}</h3><div class="small muted">นับจาก${esc(p.refType||'วันอ้างอิง')} · ${(p.plan||[]).length} Visit</div></div>${ring(st.rate)}</div>
+      <div class="pc-plan">${(p.plan||[]).map((v,j)=>`<span><small>V${j+1}</small>${esc(planText(v))}</span>`).join('')||'<span class="muted">ยังไม่ได้ตั้งแผน Visit</span>'}</div>
+      <div class="pc-stats"><div><b>${st.enr.length}</b><span>อาสาสมัคร</span></div><div><b class="c-ok">${st.done}</b><span>Visit มาแล้ว</span></div><div><b class="c-warn">${st.miss}</b><span>เลยนัด ยังไม่มา</span></div><div><b class="c-teal">${st.soon}</b><span>นัดใน 30 วัน</span></div></div>
+      <div class="pc-foot small muted">${docs.length?esc(docs.join(', ')):'ยังไม่มีอาสาสมัคร'}<span class="pc-go">ดูโครงการ →</span></div></button>`}).join('');
+  return `<div class="head"><div><h1>โครงการวิจัย</h1><p>เลือกโครงการเพื่อดูอาสาสมัคร ตารางนัดทุก Visit และความคืบหน้าของโครงการ · วงกลม = อัตราการมาตามนัด (Visit ที่มาแล้ว ÷ Visit ที่ถึงกำหนดแล้ว)</p></div>
+    <div class="row"><button class="btn" data-act="xlsx">ส่งออก Excel ทุกโครงการ</button><button class="btn primary" data-act="addproj">+ เพิ่มโครงการ</button></div></div>
+  ${db.projects.length?`<div class="pgrid">${cards}</div>`:'<section class="panel"><div class="empty">ยังไม่มีโครงการ กด “+ เพิ่มโครงการ” เพื่อเริ่มต้น</div></section>'}`;
+}
+function pageProject(pid){
+  const p=proj(pid),st=projStats(pid),f=state.pj;const q=f.q.trim().toLowerCase();
+  const nV=Math.max((p.plan||[]).length,0,...st.enr.map(x=>x.e.visits.length));
+  let rows=st.enr.filter(({p:pt,e})=>(!f.doctor||e.doctorId===f.doctor)&&(!q||pt.hn.includes(q)||pt.name.toLowerCase().includes(q)||String(e.subjectId).toLowerCase().includes(q)));
+  if(f.show==='miss')rows=rows.filter(({e})=>missedOf(e).length);
+  if(f.show==='active')rows=rows.filter(({e})=>enrStatus(e)==='active');
+  if(f.show==='finished')rows=rows.filter(({e})=>enrStatus(e)==='complete');
+  if(f.show==='stopped')rows=rows.filter(({e})=>isStopped(e));
+  rows.sort((a,b)=>byProjId(a.e,b.e)||natCmp(a.p.hn,b.p.hn));
+  const per=[...Array(nV)].map((_,j)=>{let tot=0,dn=0,due=0,ms=0;st.enr.forEach(({e})=>{const v=e.visits[j];if(!v||!v.date)return;if(isStopped(e)&&!v.done)return;tot++;if(v.done)dn++;if(v.date<=TODAY)due++;if(!v.done&&v.date<TODAY)ms++});return {tot,dn,due,ms}});
+  const docs=[...new Set(st.enr.map(x=>x.e.doctorId))];
+  const up=[];st.enr.forEach(({p:pt,e})=>e.visits.forEach((v,j)=>{if(!isStopped(e)&&!v.done&&v.date&&v.date>=TODAY&&v.date<=addDays(TODAY,30))up.push({pt,e,v,j})}));up.sort((a,b)=>a.v.date.localeCompare(b.v.date));
+  const vh=[...Array(nV)].map((_,j)=>p.plan&&p.plan[j]?planText(p.plan[j]):'');
+  const cell=(pt,e,v,j)=>{if(!v)return '<td class="mx-cell"><span class="mx none">–</span></td>';if(!v.date)return `<td class="mx-cell"><span class="mx nt" title="${esc(v.note||'')}">${esc(v.note||'–')}</span></td>`;const nx=nextFu(e,TODAY,true);const fu=nx?nextFu(e,nx,false):null;
+    const cls=v.done?'done':isStopped(e)?'stop':(v.date<TODAY?'miss':(v.date===nx?'next':(v.date===fu?'fu':'')));
+    return `<td class="mx-cell"><button class="mx ${cls}" data-act="togv" data-p="${pt.id}" data-e="${e.id}" data-v="${j}" title="${v.done?'มาแล้ว — กดเพื่อยกเลิก':'กดเพื่อบันทึกว่ามาแล้ว'}${v.note?' · หมายเหตุ: '+esc(v.note):''}">${v.done?'✓ ':''}${v.date?beDMY(v.date):'–'}<small>${v.date?DAYS[dow(v.date)]:''}${FULAB[cls]||''}${v.note?' · มีหมายเหตุ':''}</small></button></td>`};
+  return `<div class="pj-back"><button class="btn sm" data-act="closepj">← โครงการทั้งหมด</button></div>
+  <section class="pj-hero"><div class="pj-hero-in"><div style="min-width:0"><span class="tag light">${esc(p.code)}</span><h1>${esc(p.name)}</h1>
+      <div class="pj-plan">นับจาก${esc(p.refType||'วันอ้างอิง')} · ${(p.plan||[]).map((v,j)=>`<span>V${j+1} ${esc(planText(v))}</span>`).join('')||'ยังไม่ได้ตั้งแผน Visit'}</div>
+      <div class="small" style="opacity:.9;margin-top:6px">แพทย์ในโครงการ: ${docs.map(d=>esc(drName(d))).join(', ')||'—'}</div></div>
+    <div class="row"><button class="btn hero-btn" data-act="plan" data-id="${p.id}">ตั้งค่า Visit</button><button class="btn hero-btn" data-act="xlsxpj" data-id="${p.id}">ส่งออก Excel</button><button class="btn hero-btn solid" data-act="addinpj" data-id="${p.id}">+ เพิ่มอาสาสมัคร</button></div></div></section>
+  <div class="kpis kpis5">
+    <div class="kpi"><span class="kl">อาสาสมัคร</span><span class="kv">${st.enr.length}</span><span class="ks">ติดตามอยู่ ${st.active} · ครบแล้ว ${st.finished}${st.withdrawn||st.lost?` · ถอนตัว ${st.withdrawn} · ขาดการติดต่อ ${st.lost} (คงอยู่ ${st.retention}%)`:''}</span></div>
+    <div class="kpi k-ok"><span class="kl">Visit มาแล้ว</span><span class="kv">${st.done}</span><span class="ks">จากนัดทั้งหมด ${st.total}</span></div>
+    <div class="kpi k-warn"><span class="kl">เลยนัด ยังไม่มา</span><span class="kv">${st.miss}</span><span class="ks">ควรติดต่อเลื่อนนัด</span></div>
+    <div class="kpi k-info"><span class="kl">นัดใน 30 วัน</span><span class="kv">${st.soon}</span><span class="ks">ถึง ${fmtD(addDays(TODAY,30))}</span></div>
+    <div class="kpi kpi-ring">${ring(st.rate,74)}<div><span class="kl">อัตราการมาตามนัด</span><span class="ks">มาแล้ว ${st.done} จากที่ถึงกำหนด ${st.due}</span></div></div>
+  </div>
+  <div class="pj-grid">
+    <section class="panel"><div class="panel-h"><h2>ความคืบหน้าราย Visit</h2><span class="small muted">มาแล้ว / ถึงกำหนดแล้ว</span></div><div class="panel-b vbars">
+      ${per.length?per.map((x,j)=>{const pc=x.due?Math.round(x.dn/x.due*100):0;return `<div class="vbar"><div class="vbl"><b>V${j+1}</b><span class="muted small">${esc(vh[j])}</span></div><div class="vbt"><i style="width:${x.tot?x.dn/x.tot*100:0}%" class="vb-ok"></i><i style="width:${x.tot?x.ms/x.tot*100:0}%" class="vb-miss"></i></div><div class="vbn small"><b>${x.dn}</b>/${x.due} ${x.due?`<span class="muted">(${pc}%)</span>`:''}${x.ms?` · <span class="c-warn">ขาด ${x.ms}</span>`:''}</div></div>`}).join(''):'<div class="empty">ยังไม่มี Visit</div>'}
+      <div class="legend small"><span><i class="lgd ok"></i>มาแล้ว</span><span><i class="lgd miss"></i>เลยนัด ยังไม่มา</span><span><i class="lgd next"></i>นัดที่จะมา</span><span><i class="lgd fu"></i>F&#47;u ถัดไป (ให้แพทย์นัด)</span><span><i class="lgd"></i>ยังไม่ถึงนัด</span></div>
+    </div></section>
+    <section class="panel"><div class="panel-h"><h2>นัดใน 30 วันข้างหน้า</h2><span class="chip info">${up.length} นัด</span></div>
+      <div class="list up-list">${up.length?up.slice(0,12).map(x=>`<div class="up"><div class="up-d"><b>${parseD(x.v.date).getDate()}</b><small>${TH_M[parseD(x.v.date).getMonth()]}</small></div><div style="min-width:0;flex:1"><div class="person">${avatar(x.pt.name)}<b>${esc(x.pt.name)}</b></div><div class="small muted">HN ${esc(x.pt.hn)} · Visit ${x.j+1} · ${DAYF[dow(x.v.date)]} · ${esc(drName(x.e.doctorId))}</div></div></div>`).join('')+(up.length>12?`<div class="small muted" style="padding:8px 16px">และอีก ${up.length-12} นัด</div>`:''):'<div class="empty">ไม่มีนัดใน 30 วันข้างหน้า</div>'}</div></section>
+  </div>
+  <section class="panel"><div class="panel-h"><h2>ตารางนัดทุก Visit</h2><span class="small muted">กดที่วันนัดเพื่อบันทึกว่ามาแล้ว</span></div>
+    <div class="panel-b" style="padding-bottom:10px"><div class="row">
+      <input class="inp" id="pjq" style="max-width:300px" placeholder="ค้นหา HN / ชื่อ / ID" value="${esc(f.q)}" aria-label="ค้นหาในโครงการ">
+      <select class="inp" id="pjdoc" style="width:auto;min-width:200px" aria-label="แพทย์"><option value="">แพทย์ทุกท่าน</option>${docs.map(d=>`<option value="${d}" ${d===f.doctor?'selected':''}>${esc(drName(d))}</option>`).join('')}</select>
+      <div class="seg">${[['all','ทั้งหมด'],['active','กำลังติดตาม'],['miss','มีนัดที่ขาด'],['finished','ครบแล้ว'],['stopped','ถอนตัว / ขาดการติดต่อ']].map(([k,t])=>`<button data-act="pjshow" data-v="${k}" class="${f.show===k?'on':''}">${t}</button>`).join('')}</div>
+      <span class="small muted">${rows.length} คน</span></div></div>
+    <div class="tw mx-wrap"><table class="t mx-t"><thead><tr><th>#</th><th>HN</th><th>ชื่อ–นามสกุล</th><th>ID</th><th>แพทย์</th><th>${esc(p.refType||'วันอ้างอิง')}</th>${vh.map((h,j)=>`<th class="c">V${j+1}<div class="xs muted">${esc(h)}</div></th>`).join('')}<th></th></tr></thead><tbody>
+    ${rows.length?rows.map(({p:pt,e},i)=>`<tr><td class="muted">${i+1}</td><td><span class="hn">${esc(pt.hn)}</span></td><td class="nowrap"><span class="person">${avatar(pt.name)}<b>${esc(pt.name)}</b></span>${pt.note?`<div class="pnote" title="${esc(pt.note)}">📝 ${esc(pt.note)}</div>`:''}</td><td>${esc(e.subjectId||'—')}${stChip(e)}</td><td class="small nowrap">${esc(drName(e.doctorId))}</td><td class="small nowrap">${e.refDate?beDMY(e.refDate):'—'}</td>${[...Array(nV)].map((_,j)=>cell(pt,e,e.visits[j],j)).join('')}<td><button class="btn sm" data-act="edit" data-id="${pt.id}">แก้ไข</button></td></tr>`).join(''):`<tr><td colspan="${7+nV}" class="empty">ไม่พบอาสาสมัครตามตัวกรอง</td></tr>`}
+    </tbody></table></div></section>`;
+}
+function bindProjects(){const q=$('#pjq');if(q)q.oninput=()=>{state.pj.q=q.value;render()};const d=$('#pjdoc');if(d)d.onchange=()=>{state.pj.doctor=d.value;render()}}
+
+/* ---------- page: patients ---------- */
+function pagePatients(){
+  const q=state.q.trim().toLowerCase();
+  const rows=db.patients.filter(p=>!q||p.hn.includes(q)||p.name.toLowerCase().includes(q)||String(p.note||'').toLowerCase().includes(q)||p.enr.some(e=>e.subjectId.toLowerCase().includes(q)||(proj(e.projectId)?.code||'').toLowerCase().includes(q))).sort((a,b)=>{const ea=firstEnr(a),eb=firstEnr(b);if(!ea||!eb)return (ea?0:1)-(eb?0:1)||a.name.localeCompare(b.name,'th');return byProjId(ea,eb)||natCmp(a.hn,b.hn)});
+  rows.forEach(p=>p.enr.sort(byProjId));
+  return `<div class="head"><div><h1>อาสาสมัครในโครงการวิจัย</h1><p>เพิ่ม แก้ไข ลบอาสาสมัคร · กำหนดโครงการที่เข้าร่วม · กำหนดวันนัดของแต่ละ Visit (สูงสุด ${MAXV} Visit ต่อโครงการ)</p></div>
+    <div class="row"><button class="btn lg" data-act="xlsx">ส่งออก Excel</button><button class="btn primary lg" data-act="add">+ เพิ่มอาสาสมัคร</button></div></div>
+  <div class="row"><input class="inp" id="q" style="max-width:380px" placeholder="ค้นหา HN / ชื่อ / โครงการ" value="${esc(state.q)}" aria-label="ค้นหา"><span class="small muted">${rows.length} ราย</span></div>
+  <div class="legend"><span class="vchip done"><small>V1</small> มาแล้ว</span><span class="vchip miss"><small>V2</small> เลยวันนัด ยังไม่ได้บันทึกว่ามา</span><span class="vchip next"><small>V3</small> นัดที่จะมา</span><span class="vchip fu"><small>V4</small> F&#47;u ถัดไป (ให้แพทย์นัด)</span><span class="vchip"><small>V5</small> ยังไม่ถึงวันนัด</span></div>
+  <section class="panel"><div class="tw"><table class="t resp"><thead><tr><th>HN</th><th>ชื่อ–นามสกุล</th><th>เบอร์โทรศัพท์</th><th>โครงการ (ID) · แพทย์เจ้าของไข้</th><th>นัดหมายทั้งหมด (กดที่วันเพื่อบันทึกว่ามาแล้ว)</th><th></th></tr></thead><tbody>
+  ${rows.length?rows.map(p=>`<tr><td class="inl" data-label="HN"><span class="hn">${esc(p.hn)}</span></td><td class="inl" data-label="ชื่อ–นามสกุล"><span class="person">${avatar(p.name)}<b>${esc(p.name)}</b></span>${p.note?`<div class="pnote">📝 ${esc(p.note)}</div>`:''}</td><td class="nowrap small" data-label="เบอร์โทรศัพท์">${esc(p.phone||'—')}</td>
+    <td data-label="โครงการ · แพทย์เจ้าของไข้">${p.enr.length?p.enr.map(e=>`<div class="enr"><div><span class="tag">${esc(proj(e.projectId)?.code||'?')}</span> ID ${esc(e.subjectId||'—')} ${stChip(e)}</div><div class="small muted">${esc(drName(e.doctorId))} · ออกตรวจวัน${DAYF[docDay(e.doctorId)]??'-'}</div>${e.refDate?`<div class="small muted">${esc(refLabel(e.projectId))} ${fmtD(e.refDate)}</div>`:''}</div>`).join(''):'<span class="small muted">ยังไม่ได้กำหนดโครงการ</span>'}</td>
+    <td style="min-width:300px" data-label="นัดหมายทั้งหมด">${p.enr.map(e=>`<div class="enr">${vchips(p,e)}</div>`).join('')}</td>
+    <td class="nowrap act"><button class="btn sm" data-act="edit" data-id="${p.id}">แก้ไข / วันนัด</button> <button class="btn sm danger" data-act="del" data-id="${p.id}">ลบ</button></td></tr>`).join(''):`<tr><td colspan="6" class="empty">ไม่พบอาสาสมัคร</td></tr>`}
+  </tbody></table></div></section>`;
+}
+
+function vchips(p,e){const nx=nextFu(e,TODAY,true);const fu=nx?nextFu(e,nx,false):null;
+  if(!e.visits.length)return '<span class="small muted">ยังไม่กำหนดนัด</span>';
+  return `<div class="vchips">${e.visits.map((v,j)=>{
+    if(!v.date)return `<span class="vchip nt" title="${esc(v.note||'ไม่มีวันนัด')}"><small>V${j+1}</small>${esc(v.note||'ไม่มีวันนัด')}</span>`;
+    const cls=v.done?'done':isStopped(e)?'stop':(v.date<TODAY?'miss':(v.date===nx?'next':(v.date===fu?'fu':'')));
+    return `<button class="vchip ${cls}" data-act="togv" data-p="${p.id}" data-e="${e.id}" data-v="${j}" title="${v.done?'มาแล้ว — กดเพื่อยกเลิก':'กดเพื่อบันทึกว่ามาแล้ว'}${v.note?' · หมายเหตุ: '+esc(v.note):''}"><small>V${j+1}</small>${v.done?'✓ ':''}${DAYS[dow(v.date)]} ${fmtD(v.date)}${v.note?'<i class="vn" aria-label="มีหมายเหตุ">i</i>':''}</button>`}).join('')}</div>`}
+let presetProject='';
+// next participant ID for a project: continue the existing pattern (1-0012 → 1-0013, 099 → 100, 05 → 06); first one = 001
+function nextSubjectId(pid,skip){const ids=[];db.patients.forEach(p=>p.enr.forEach(e=>{if(e.projectId===pid&&e.subjectId&&e!==skip)ids.push(String(e.subjectId).trim())}));
+  let best=null;ids.forEach(s=>{const m=s.match(/^(.*?)(\d+)$/);if(!m)return;const n=+m[2];if(!best||n>best.n||(n===best.n&&m[2].length>best.w))best={pre:m[1],n,w:m[2].length}});
+  if(!best)return '001';let next;do{const n=++best.n;next=best.pre+String(n).padStart(best.w,'0')}while(ids.includes(next));return next}
+function newEnr(){const pid=presetProject||db.projects[0]?.id||'';return {id:uid('e'),projectId:pid,subjectId:pid?nextSubjectId(pid):'',_auto:true,doctorId:db.doctors[0]?.id||'',refDate:'',visits:[]}}
+function patientModal(id){
+  const orig=id?db.patients.find(p=>p.id===id):null;
+  const p=orig?clone(orig):{id:null,hn:'',name:'',phone:'',note:'',enr:[]};
+  if(!p.enr.length)p.enr.push(newEnr());
+  const m=openModal(id?'แก้ไขข้อมูลอาสาสมัคร':'เพิ่มอาสาสมัคร',`
+    <div class="fg"><div class="field"><label class="lbl req" for="f-hn">HN</label><input class="inp hn" id="f-hn" value="${esc(p.hn)}" autocomplete="off" placeholder="เช่น 0012345"></div>
+    <div class="field"><label class="lbl req" for="f-name">ชื่อ–นามสกุล</label><input class="inp" id="f-name" value="${esc(p.name)}"></div>
+    <div class="field"><label class="lbl" for="f-phone">เบอร์โทรศัพท์</label><input class="inp" id="f-phone" value="${esc(p.phone)}"></div></div>
+    <div class="field"><label class="lbl" for="f-note">หมายเหตุอาสาสมัคร</label><textarea class="inp" id="f-note" rows="2" placeholder="เช่น ติดต่อญาติแทน, แพ้ยา, ขอเลื่อนนัดบ่อย, ถอนตัวจากโครงการ">${esc(p.note||'')}</textarea></div>
+    <div class="row" style="justify-content:space-between"><h3 style="font-size:16px">โครงการที่เข้าร่วม</h3><button class="btn sm" id="f-addp">+ เพิ่มโครงการ</button></div>
+    <div id="f-enr" style="display:flex;flex-direction:column;gap:12px"></div><div class="err" id="f-err"></div>`,
+    `<button class="btn" data-close>ยกเลิก</button><button class="btn primary" id="f-save">บันทึก</button>`);
+  const box=$('#f-enr',m);
+  const draw=()=>{box.innerHTML=p.enr.map((e,i)=>`<div class="pblock">
+    <div class="fg"><div class="field"><label class="lbl" for="e${i}p">โครงการ</label><select class="inp" id="e${i}p" data-e="${i}" data-k="projectId">${db.projects.map(x=>`<option value="${x.id}" ${x.id===e.projectId?'selected':''}>${esc(x.code)} · ${esc(x.name)}</option>`).join('')}</select></div>
+    <div class="field"><label class="lbl" for="e${i}s">รหัสโครงการ ID</label><div class="row" style="flex-wrap:nowrap;gap:6px"><input class="inp" id="e${i}s" data-e="${i}" data-k="subjectId" value="${esc(e.subjectId)}" placeholder="เช่น 012"><button type="button" class="btn sm" data-runid="${i}" title="ใช้ ID ถัดไปของโครงการนี้">รัน ID</button></div>${e._auto&&e.subjectId?'<span class="small muted">ID ถัดไปของโครงการ (รันอัตโนมัติ แก้ได้)</span>':''}</div>
+    <div class="field"><span class="lbl">${esc(refLabel(e.projectId))} (วันอ้างอิง)</span>${tdate(`id="e${i}r" data-e="${i}" data-k="refDate"`,e.refDate,null,'inp')}</div>
+    <div class="field"><label class="lbl" for="e${i}st">สถานะในโครงการ</label><select class="inp" id="e${i}st" data-e="${i}" data-k="status"><option value="" ${isStopped(e)?'':'selected'}>${enrStatus(e)==='complete'?'ครบทุก Visit แล้ว':'กำลังติดตาม'} (อัตโนมัติ)</option><option value="withdrawn" ${e.status==='withdrawn'?'selected':''}>ถอนตัวจากโครงการ</option><option value="lost" ${e.status==='lost'?'selected':''}>ขาดการติดต่อ (lost to follow-up)</option></select></div>
+    <div class="field"><label class="lbl" for="e${i}d">แพทย์เจ้าของไข้</label><select class="inp" id="e${i}d" data-e="${i}" data-k="doctorId">${db.doctors.map(d=>`<option value="${d.id}" ${d.id===e.doctorId?'selected':''}>อ.${esc(d.name)} (${daysText(daysOf(d))})</option>`).join('')}</select></div></div>
+    <div class="plan-note" style="border-color:var(--brand);background:var(--brand-soft)">🔒 ${esc(drName(e.doctorId))} ออกตรวจ<b>วัน${daysText(docDays(e.doctorId))}</b> — วันนัดที่ยังไม่มาจะถูกล็อกให้ตรงวันออกตรวจเสมอ</div>
+    <div class="plan-note">แผนโครงการ: ${(proj(e.projectId)?.plan||[]).length?proj(e.projectId).plan.map((v,j)=>`V${j+1} = ${planText(v)}`).join(' · ')+` <span class="muted">(นับจาก${esc(refLabel(e.projectId))})</span>`:'<span class="muted">ยังไม่ได้ตั้งค่า Visit ในแท็บโครงการและแพทย์</span>'}</div>
+    <div class="row" style="justify-content:space-between"><span class="lbl">วันนัดตาม Visit (${e.visits.length}/${MAXV}) — แก้วันได้เอง</span><div class="row"><button class="btn sm primary" data-calc="${i}" ${e.refDate&&(proj(e.projectId)?.plan||[]).length?'':'disabled'}>คำนวณวันนัดจากแผน</button><button class="btn sm" data-addv="${i}" ${e.visits.length>=MAXV?'disabled':''}>+ เพิ่ม Visit</button><button class="btn sm danger" data-delp="${i}">เอาโครงการนี้ออก</button></div></div>
+    <div class="visits">${e.visits.map((v,j)=>`<div class="visit ${v.done?'done':(v.date&&v.date<TODAY?'miss':'')}"><b>Visit ${j+1}</b>${tdate(`data-e="${i}" data-v="${j}"`,v.date,!v.done?docDay(e.doctorId):null,'vin')}<label class="att"><input type="checkbox" data-e="${i}" data-done="${j}" ${v.done?'checked':''} ${v.date?'':'disabled'}>มาแล้ว</label><input class="vnote" data-e="${i}" data-vnote="${j}" value="${esc(v.note||'')}" placeholder="หมายเหตุ" aria-label="หมายเหตุ Visit ${j+1}"><button type="button" data-delv="${i}:${j}" aria-label="ลบ Visit ${j+1}">×</button></div>`).join('')||`<span class="small muted">${e.refDate?'ยังไม่มี Visit':'ใส่'+esc(refLabel(e.projectId))+' แล้วระบบจะคำนวณวันนัดให้'}</span>`}</div>
+  </div>`).join('')||'<div class="small muted">ยังไม่ได้กำหนดโครงการ</div>'};
+  draw();
+  m.addEventListener('change',ev=>{const t=ev.target;if(t.dataset.e===undefined)return;const e=p.enr[+t.dataset.e];if(t.dataset.done!==undefined){e.visits[+t.dataset.done].done=t.checked;draw();return}if(t.dataset.v!==undefined){const v=e.visits[+t.dataset.v];let d=t.value;const day=docDay(e.doctorId);if(d&&!v.done&&day!=null){const s2=snapDay(d,day);if(s2!==d)toast(`ปรับเป็นวัน${DAYF[dow(s2)]}ที่ ${fmtD(s2)} ตามวันออกตรวจของแพทย์`);d=s2}v.date=d;draw();return}e[t.dataset.k]=t.value;
+    if(t.dataset.k==='doctorId'){const n=snapEnr(e);if(n)toast(`ปรับวันนัด ${n} Visit ให้ตรงวันออกตรวจ (${daysText(docDays(e.doctorId))}) ของแพทย์ใหม่`);draw();return}
+    if(t.dataset.k==='projectId'&&(e._auto||!String(e.subjectId||'').trim())){e.subjectId=nextSubjectId(e.projectId,e);e._auto=true}
+    if(t.dataset.k==='refDate'||t.dataset.k==='projectId'){if(t.dataset.k==='projectId'&&!e.visits.some(v=>v.done))e.visits=[];if(calcVisits(e))toast('คำนวณวันนัดจากแผนโครงการแล้ว');draw()}});
+  m.addEventListener('input',ev=>{const t=ev.target;if(t.dataset.k==='subjectId'){const e=p.enr[+t.dataset.e];e.subjectId=t.value;e._auto=false}if(t.dataset.vnote!==undefined)p.enr[+t.dataset.e].visits[+t.dataset.vnote].note=t.value});
+  m.addEventListener('click',ev=>{const t=ev.target.closest('button');if(!t)return;
+    if(t.id==='f-addp'){p.enr.push(newEnr());draw();return}
+    if(t.dataset.runid){const e=p.enr[+t.dataset.runid];e.subjectId=nextSubjectId(e.projectId,e);e._auto=true;draw();return}
+    if(t.dataset.calc){if(calcVisits(p.enr[+t.dataset.calc]))toast('คำนวณวันนัดใหม่แล้ว (Visit ที่มาแล้วไม่เปลี่ยน)');draw();return}
+    if(t.dataset.addv){p.enr[+t.dataset.addv].visits.push({date:''});draw();return}
+    if(t.dataset.delv){const [i,j]=t.dataset.delv.split(':').map(Number);p.enr[i].visits.splice(j,1);draw();return}
+    if(t.dataset.delp){p.enr.splice(+t.dataset.delp,1);draw();return}
+    if(t.id==='f-save'){const hn=$('#f-hn',m).value.trim(),name=$('#f-name',m).value.trim();const err=$('#f-err',m);
+      if(!hn||!name){err.textContent='กรุณากรอก HN และชื่อ–นามสกุล';return}
+      if(db.patients.some(x=>x.hn===hn&&x.id!==p.id)){err.textContent=`HN ${hn} มีในระบบแล้ว ให้แก้ไขรายการเดิมแทน`;return}
+      const pids=p.enr.map(e=>e.projectId);if(new Set(pids).size!==pids.length){err.textContent='เลือกโครงการเดียวกันซ้ำในอาสาสมัครรายเดียว';return}
+      for(const e of p.enr){const sid=String(e.subjectId||'').trim();if(!sid)continue;const dup=db.patients.find(x=>x.id!==p.id&&x.enr.some(y=>y.projectId===e.projectId&&String(y.subjectId).trim()===sid));if(dup){err.textContent=`ID ${sid} ของโครงการ ${proj(e.projectId)?.code||''} ซ้ำกับ ${dup.name} — กด "รัน ID" เพื่อใช้ ID ถัดไป`;return}}
+      p.enr.forEach(e=>{delete e._auto;snapEnr(e);e.visits=e.visits.filter(v=>v.date||String(v.note||'').trim());e.visits.forEach(v=>{v.note=String(v.note||'').trim();if(!v.date)v.done=false});if(e.visits.every(v=>v.date))e.visits.sort((a,b)=>a.date.localeCompare(b.date));e.subjectId=e.subjectId.trim()});
+      Object.assign(p,{hn,name,phone:$('#f-phone',m).value.trim(),note:$('#f-note',m).value.trim()});
+      if(db.patients.some(x=>x.hn===hn&&x.id!==p.id)){err.textContent=`HN ${hn} มีในระบบแล้ว`;return}
+      let target;if(orig){Object.assign(orig,p);target=orig}else{p.id=uid('pt');db.patients.push(p);target=p}
+      save({patients:[target]});closeModal();toast('บันทึกแล้ว');render()}
+  });
+}
+
+/* ---------- page: scan & print ---------- */
+const SAMPLE=`รายชื่อผู้ป่วยนัดตรวจ OPD ออร์โธปิดิกส์  วันที่ ${fmtD(TODAY)}
+ลำดับ  HN          ชื่อ-นามสกุล                     เวลา
+1      0045821     นายประเสริฐ บุญมา               08:30
+2      0563312     นางสมพร ใจงาม                   08:30
+3      0103377     นางสาวกมลวรรณ ศรีวงศ์            09:00
+4      0981145     นายสุรชัย แก้วดี                 09:00
+5      HN 0268450  นางสุดารัตน์ พรหมมา             09:30
+6      0007719     นายวีระพงษ์ แสงทอง              10:00
+7      1129008     นางลำดวน ศรีสุข                 10:00
+8      ๐๐๐๐๘๔๒     นายสมศักดิ์ มีสุข (เลขไทย)        10:30
+9      0451286     นางสาวณัฐธิดา จันทร์หอม          13:00
+10     0772260     นายเกรียงไกร ทองแท้              14:00`;
+// HN length: setting, else the most common length in the database
+function hnLen(){const v=Number(db.hnLen);if(v>=5&&v<=12)return v;const c={};db.patients.forEach(p=>{const l=String(p.hn).length;c[l]=(c[l]||0)+1});const b=Object.entries(c).sort((a,b)=>b[1]-a[1])[0];return b?Number(b[0]):0}
+function extractHNs(text,info){
+  info=info||{};info.short=[];info.trimmed=0;
+  const th='๐๑๒๓๔๕๖๗๘๙';text=String(text).replace(/[๐-๙]/g,c=>th.indexOf(c));
+  // remove times (08:30, 09:00:00) and dates (8/11/2569) so they are not read as HN
+  text=text.replace(/\b\d{1,2}[:.]\d{2}(?:[:.]\d{2})?\b/g,' ').replace(/\b\d{1,2}[\/-]\d{1,2}[\/-]\d{2,4}\b/g,' ');
+  const N=hnLen();const out=[];const seen=new Set();const add=h=>{if(!seen.has(h)){seen.add(h);out.push(h)}};
+  const known=new Set(db.patients.map(p=>String(p.hn)));
+  (text.match(/\d+/g)||[]).forEach(r=>{
+    if(!N){if(r.length>=5&&r.length<=10)add(r);return}
+    if(r.length===N){add(r);return}
+    if(r.length>N){ // digits stuck to the HN (e.g. room "10" + HN): use the part found in the database, else the last N digits
+      let hit=null;for(let k=0;k+N<=r.length;k++){const w=r.slice(k,k+N);if(known.has(w)){hit=w;break}}
+      add(hit||r.slice(-N));info.trimmed++;return}
+    if(r.length>=N-2)info.short.push(r);
+  });
+  return out;
+}
+function matchHN(h){
+  let p=db.patients.find(x=>x.hn===h);if(p)return {p,how:'exact'};
+  const n=h.replace(/^0+/,'');p=db.patients.find(x=>x.hn.replace(/^0+/,'')===n);if(p)return {p,how:'zero'};
+  return null;
+}
+function nearHN(h){if(String(h).length<6)return null;const c=db.patients.filter(p=>p.hn.length===h.length&&[...p.hn].reduce((n,ch,i)=>n+(ch!==h[i]),0)===1);return c.length===1?c[0]:null}
+function nearShort(h){const N=hnLen();if(!N||h.length<N-2)return null;const c=db.patients.filter(p=>p.hn.length===N&&(p.hn.endsWith(h)||p.hn.startsWith(h)));return c.length===1?c[0]:null}
+// a project is finished for this volunteer when every scheduled visit has been marked as attended
+const enrComplete=e=>e.visits.some(v=>v.date)&&!e.visits.some(v=>v.date&&!v.done);
+function runMatch(){
+  const s=state.scan;const info={};s.hns=extractHNs(s.text,info);s.short=(s.short||[]).concat(info.short).filter((x,i,a)=>a.indexOf(x)===i);s.matches=[];s.missing=[];s.drop=s.drop||{};
+  const add=(h,m)=>{if(!s.matches.some(x=>x.p.id===m.p.id))s.matches.push({hn:h,...m})};
+  s.hns.forEach(h=>{const m=matchHN(h);if(m)add(h,m);else s.missing.push(h)});
+  // a number one digit away from exactly one volunteer's HN (or missing 1-2 digits) is almost certainly a misread of that HN:
+  // include it automatically, marked for checking against the paper
+  s.missing=s.missing.filter(h=>{const p=nearHN(h);if(p&&!s.drop[p.id]){add(h,{p,how:'near'});return false}return true});
+  s.short.forEach(h=>{const p=nearShort(h);if(p&&!s.drop[p.id])add(h,{p,how:'near'})});
+  s.ran=true;
+}
+const activeEnr=p=>p.enr.filter(e=>!enrComplete(e)&&!isStopped(e));
+function groups(){
+  const g={};
+  state.scan.matches.forEach(m=>activeEnr(m.p).forEach(e=>{(g[e.doctorId]=g[e.doctorId]||[]).push({p:m.p,e,how:m.how})}));
+  return Object.keys(g).sort((a,b)=>drName(a).localeCompare(drName(b),'th')).map(d=>({d,items:mergeHN(g[d].sort((a,b)=>byProjId(a.e,b.e)||natCmp(a.p.hn,b.p.hn)))}));
+}
+function sheetHTML(){
+  const s=state.scan;const gs=groups().filter(g=>!s.skip[g.d]);
+  if(!gs.length)return '<div class="sheet" style="text-align:center;padding:40px 0">ไม่มีอาสาสมัครโครงการวิจัยในรายชื่อนี้</div>';
+  return `<div class="sheet"><div class="sheet-top"><span>${esc(db.unit)}</span><span>รายชื่อวันที่ ${fmtD(s.date)}</span></div>
+  ${gs.map((g,gi)=>`<section class="dbox ${s.split&&gi>0?'newpage':''}"><h3>อาสาสมัครโครงการวิจัย ${esc(drName(g.d))}</h3><ol>
+    ${g.items.map(it=>`<li><div class="l1"><b>${esc(it.p.name)}</b> (${esc(projLabel(it.es))})</div><div class="l2"><span class="hn">HN${esc(it.p.hn)}</span><span>F/u ${esc(fuLabel(it.es,s.date,db.includeToday))}</span></div></li>`).join('')}
+  </ol></section>`).join('')}</div>`;
+}
+const nextWorkday=d=>{let x=addDays(d,1);while(dow(x)===0||dow(x)===6)x=addDays(x,1);return x};
+// does this enrollment have a visit on the list date?
+function apptTag(e,date){const j=e.visits.findIndex(v=>v.date===date);return j>=0?` <span class="atag ok">นัด V${j+1}</span>`:' <span class="atag">ไม่ตรงวันนัด</span>'}
+function pageScan(){
+  const s=state.scan;const gs=s.ran?groups():[];
+  return `<div class="head"><div><h1>สแกนรายชื่อจากกระดาษ A4</h1><p>อ่าน HN จากรายชื่อ แล้วดึงเฉพาะอาสาสมัครที่อยู่ในระบบ เพื่อออกใบแจ้งแพทย์เจ้าของไข้</p></div></div>
+  <div class="scan-grid">
+    <section class="panel"><div class="panel-h"><h2>1. นำเข้ารายชื่อ</h2><button class="btn sm" data-act="sample">ลองรายชื่อตัวอย่าง</button></div><div class="panel-b">
+      <label class="drop" id="drop" for="file"><b>เลือกไฟล์ หรือลากไฟล์มาวาง</b><span class="small muted">รูปถ่าย/ไฟล์สแกนกระดาษ (JPG, PNG) หรือ PDF · เลือกได้หลายไฟล์ · ระบบหาคอลัมน์ HN และอ่านเฉพาะคอลัมน์นั้นให้เอง</span><input type="file" id="file" accept="image/&#42;,application/pdf" multiple hidden></label>
+      <div class="sdate-box"><div class="field"><span class="lbl">วันที่ของรายชื่อ (วันออกตรวจ OPD)</span>${tdate('id="sdate"',s.date,null,'inp')}</div>
+        <div class="row"><button class="btn sm ${s.date===TODAY?'primary':''}" data-act="sday" data-v="0">วันนี้</button><button class="btn sm ${s.date===nextWorkday(TODAY)?'primary':''}" data-act="sday" data-v="next">วันทำการถัดไป</button><span class="small muted">${DAYF[dow(s.date)]} ${fmtD(s.date)} · ใช้เป็นวันที่หัวกระดาษ และนับ F/u ถัดไปจากวันนี้</span></div></div>
+      <div ${s.status?'':'hidden'} id="ocr-box"><div class="small" id="ocr-status">${esc(s.status)}</div><div class="prog"><i id="ocr-bar" style="width:${s.pct}%"></i></div>${s.preview?`<details class="small" style="margin-top:6px"><summary>ดูบริเวณที่ระบบอ่าน</summary><img src="${s.preview}" alt="ตำแหน่งคอลัมน์ HN ที่ระบบอ่าน" class="scanprev"></details>`:''}</div>
+      <div class="row small"><label for="hnlen" class="lbl" style="margin:0">HN มี</label><input id="hnlen" class="inp" type="number" min="5" max="12" style="width:84px" value="${esc(db.hnLen||'')}" placeholder="${hnLen()||'อัตโนมัติ'}"><span class="muted">หลัก — เลขที่ยาวเกินจะตัดให้เหลือตามจำนวนนี้ (เว้นว่าง = ใช้ตามข้อมูลในระบบ)</span></div>
+      <div class="field"><label class="lbl" for="txt">ข้อความที่อ่านได้ — แก้ HN ที่อ่านผิดได้ หรือพิมพ์ / วาง / ยิงบาร์โค้ด HN ทีละบรรทัด</label><textarea class="inp hn" id="txt" rows="10" style="font-weight:500;font-size:13.5px">${esc(s.text)}</textarea></div>
+      <div class="row"><button class="btn primary lg" data-act="match">ค้นหาอาสาสมัครวิจัย</button><button class="btn" data-act="clear">ล้าง</button></div>
+    </div></section>
+    <section class="panel"><div class="panel-h"><h2>2. ผลการค้นหา</h2></div><div class="panel-b">
+      ${!s.ran?'<div class="empty">ยังไม่ได้ค้นหา</div>':`
+      <div class="row"><span class="chip info">HN ในเอกสาร ${s.hns.length}</span><span class="chip ok">อาสาสมัครที่ยังติดตาม ${s.matches.filter(m=>activeEnr(m.p).length).length}</span>${s.matches.some(m=>!activeEnr(m.p).length)?`<span class="chip" style="background:#eef1f4;color:var(--ink-2)">ครบแล้ว / ถอนตัว ${s.matches.filter(m=>!activeEnr(m.p).length).length} (ไม่ดึงมา)</span>`:''}<span class="chip warn">ไม่อยู่ในระบบ ${s.missing.length}</span></div>
+      ${s.matches.some(m=>!activeEnr(m.p).length)?`<details class="small"><summary>ครบทุก Visit แล้ว หรือถอนตัว / ขาดการติดต่อ — ไม่แสดงในใบแจ้งแพทย์</summary><div class="muted" style="margin-top:4px">${s.matches.filter(m=>!activeEnr(m.p).length).map(m=>esc(m.p.name)+' (HN '+esc(m.p.hn)+')').join(', ')}</div></details>`:''}
+      ${s.matches.some(m=>m.how==='zero')?`<div class="small" style="color:var(--warn)">⚠ มี HN ที่ตรงกันเมื่อไม่นับเลขศูนย์นำหน้า โปรดตรวจสอบ</div>`:''}
+      ${gs.length?`<div class="field"><span class="lbl">แพทย์ที่จะพิมพ์</span>${gs.map(g=>`<label class="dsel"><input type="checkbox" data-skip="${g.d}" ${s.skip[g.d]?'':'checked'}><span><b>${esc(drName(g.d))}</b> · ${g.items.length} ราย<br><span class="muted small">${g.items.map(i=>esc(i.p.name)+(i.how==='zero'||i.how==='near'?' ⚠':'')+apptTag(i.e,s.date)).join(', ')}</span></span></label>`).join('')}</div>`:'<div class="small muted">ไม่มีอาสาสมัครโครงการวิจัยในรายชื่อนี้</div>'}
+      ${(()=>{const nm=s.matches.filter(m=>m.how==='near'&&activeEnr(m.p).length);return nm.length?`<div class="notice-sug"><b class="small">อ่านเลขได้ไม่ชัด 1 หลัก แต่ตรงกับอาสาสมัครในระบบ — ดึงมาให้แล้ว โปรดตรวจกับเอกสาร</b>${nm.map(x=>`<div class="row small"><span class="hn">${esc(x.hn)}</span> → <span class="hn">${esc(x.p.hn)}</span> <span class="muted">${esc(x.p.name)}</span><button class="btn sm" data-act="dropnear" data-id="${esc(x.p.id)}">ไม่ใช่คนนี้ — ตัดออก</button></div>`).join('')}</div>`:''})()}
+      ${s.missing.length?`<details><summary class="small">HN ที่ไม่อยู่ในระบบ (${s.missing.length})</summary><div class="hn small" style="margin-top:6px">${s.missing.map(esc).join(' · ')}</div></details>`:''}
+      <div class="row" style="align-items:flex-end"><span class="small">วันที่ของรายชื่อ: <b>${DAYF[dow(s.date)]} ${fmtD(s.date)}</b></span>
+        <label class="dsel"><input type="checkbox" id="ssplit" ${s.split?'checked':''}>แยกหน้าละแพทย์</label>
+        <label class="dsel"><input type="checkbox" id="stoday" ${db.includeToday?'checked':''}>นับนัดวันเดียวกับรายชื่อเป็น F/u</label></div>`}
+    </div></section>
+  ${s.ran?`<section class="panel preview"><div class="panel-h"><h2>3. ตัวอย่างก่อนพิมพ์ (A4)</h2><div class="row"><button class="btn lg" data-act="word">ดาวน์โหลด Word (.docx)</button><button class="btn teal lg" data-act="print">พิมพ์ / Save as PDF</button></div></div><div class="panel-b">
+    
+    <div class="paper-wrap"><div class="paper">${sheetHTML()}</div></div></div></section>`:''}
+  </div>`;
+}
+function bindScan(){
+  const drop=$('#drop'),file=$('#file');
+  file.onchange=()=>{const fs=[...file.files];file.value='';readFiles(fs)};
+  const hl=$('#hnlen');if(hl)hl.onchange=()=>{const v=hl.value.trim();db.hnLen=v===''?'':String(Math.max(5,Math.min(12,parseInt(v,10)||0))||'');save({settings:{hnLen:db.hnLen}});if(state.scan.text)runMatch();render()};
+  drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};drop.ondragleave=()=>drop.classList.remove('over');
+  drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');readFiles(e.dataTransfer.files)};
+  $('#txt').oninput=e=>{state.scan.text=e.target.value};
+  const sd=$('#sdate');if(sd)sd.onchange=e=>{state.scan.date=e.target.value||TODAY;render()};
+  if(!$('#ssplit'))return;
+  $('#ssplit').onchange=e=>{state.scan.split=e.target.checked;render()};
+  $('#stoday').onchange=e=>{db.includeToday=e.target.checked;save({settings:{includeToday:db.includeToday}});render()};
+  document.querySelectorAll('[data-skip]').forEach(c=>c.onchange=()=>{state.scan.skip[c.dataset.skip]=!c.checked;render()});
+}
+function setStatus(t,p){const s=state.scan;s.status=t;if(p!=null)s.pct=p;const b=$('#ocr-box');if(b){b.hidden=false;$('#ocr-status').textContent=t;$('#ocr-bar').style.width=s.pct+'%'}}
+const loaded={};
+function loadScript(src){return loaded[src]||(loaded[src]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{delete loaded[src];no(new Error('load '+src))};document.head.appendChild(s)}))}
+async function fileToCanvas(f){
+  let bmp=null;try{bmp=await createImageBitmap(f,{imageOrientation:'from-image'})}catch(e){}
+  if(!bmp){bmp=await new Promise((ok,no)=>{const im=new Image();im.onload=()=>ok(im);im.onerror=no;im.src=URL.createObjectURL(f)})}
+  const w=bmp.width,h=bmp.height,sc=Math.min(1,3000/Math.max(w,h));const c=document.createElement('canvas');c.width=Math.round(w*sc);c.height=Math.round(h*sc);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);return c;
+}
+function rotateCanvas(src,rot){rot=((rot%4)+4)%4;if(!rot)return src;const c=document.createElement('canvas');const sw=rot%2;c.width=sw?src.height:src.width;c.height=sw?src.width:src.height;const g=c.getContext('2d');g.translate(c.width/2,c.height/2);g.rotate(rot*Math.PI/2);g.drawImage(src,-src.width/2,-src.height/2);return c}
+function cropCanvas(src,b){const x=Math.round(b.x*src.width),y=Math.round(b.y*src.height),sw=Math.max(1,Math.round(b.w*src.width)),sh=Math.max(1,Math.round(b.h*src.height));
+  const k=Math.min(2.5,Math.max(1,400/sw));const w=Math.round(sw*k),h=Math.round(sh*k); // enlarge narrow crops: OCR reads digits more reliably
+  const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(src,x,y,sw,sh,0,0,w,h);
+  // grayscale + stretch contrast
+  inkOnly(c);const im=g.getImageData(0,0,w,h),d=im.data;let lo=255,hi=0;for(let i=0;i<d.length;i+=4){const v=d[i];if(v<lo)lo=v;if(v>hi)hi=v}
+  const rg=Math.max(1,hi-lo);for(let i=0;i<d.length;i+=4){const v=Math.max(0,Math.min(255,((d[i]-lo)*255/rg)|0));d[i]=d[i+1]=d[i+2]=v}g.putImageData(im,0,0);return c}
+/* ---- OCR: find the HN column automatically, then read only that column ---- */
+let ocrWorker=null;
+async function getWorker(){if(ocrWorker)return ocrWorker;await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');
+  ocrWorker=await Tesseract.createWorker('eng',1,{logger:m=>{if(m.status==='recognizing text'&&ocrLabel)setStatus(`${ocrLabel} ${Math.round(m.progress*100)}%`,Math.round(m.progress*100))}});return ocrWorker}
+let ocrLabel='';
+async function endWorker(){if(ocrWorker){try{await ocrWorker.terminate()}catch(e){}ocrWorker=null}}
+async function ocrRun(src,label,mode){ocrLabel=label;const w=await getWorker();
+  await w.setParameters(mode==='col'?{tessedit_char_whitelist:'0123456789 ',tessedit_pageseg_mode:'6'}:{tessedit_char_whitelist:'0123456789:/.-HN ',tessedit_pageseg_mode:mode==='sparse'?'11':'3'});
+  const r=await w.recognize(src);return r.data}
+function tsvWords(data){if(Array.isArray(data.words)&&data.words.length)return data.words.map(w=>({t:String(w.text||'').trim(),x0:w.bbox.x0,y0:w.bbox.y0,x1:w.bbox.x1,y1:w.bbox.y1}));
+  return String(data.tsv||'').split('\n').map(l=>l.split('\t')).filter(c=>c[0]==='5'&&c.length>=12).map(c=>({t:String(c[11]||'').trim(),x0:+c[6],y0:+c[7],x1:+c[6]+(+c[8]),y1:+c[7]+(+c[9])}))}
+// keep black print, fade coloured pen marks (red/blue lines, highlighter): brightness = brightest channel
+function inkOnly(c){const g=c.getContext('2d');const im=g.getImageData(0,0,c.width,c.height),d=im.data;for(let i=0;i<d.length;i+=4){const v=Math.max(d[i],d[i+1],d[i+2]);d[i]=d[i+1]=d[i+2]=v}g.putImageData(im,0,0);return c}
+// black-and-white version (Otsu threshold) — a third independent read for the HN column
+function binarize(src,k){const c=document.createElement('canvas');c.width=Math.round(src.width*k);c.height=Math.round(src.height*k);const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(src,0,0,c.width,c.height);
+  const im=g.getImageData(0,0,c.width,c.height),d=im.data,h=new Array(256).fill(0);for(let i=0;i<d.length;i+=4){const v=Math.max(d[i],d[i+1],d[i+2]);d[i]=v;h[v]++}
+  const n=d.length/4;let sum=0;for(let t=0;t<256;t++)sum+=t*h[t];let sB=0,wB=0,best=0,th=128;for(let t=0;t<256;t++){wB+=h[t];if(!wB)continue;const wF=n-wB;if(!wF)break;sB+=t*h[t];const mB=sB/wB,mF=(sum-sB)/wF,b=wB*wF*(mB-mF)*(mB-mF);if(b>best){best=b;th=t}}
+  for(let i=0;i<d.length;i+=4){const v=d[i]>th?255:0;d[i]=d[i+1]=d[i+2]=v}g.putImageData(im,0,0);return c}
+function copyCanvas(src){const c=document.createElement('canvas');c.width=src.width;c.height=src.height;c.getContext('2d').drawImage(src,0,0);return c}
+function scaled(src,max){const k=Math.min(1,max/Math.max(src.width,src.height));if(k>=1)return src;const c=document.createElement('canvas');c.width=Math.round(src.width*k);c.height=Math.round(src.height*k);const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(src,0,0,c.width,c.height);return c}
+function findColumn(words,W,H){const N=hnLen()||8;
+  const t=words.filter(w=>/^\d+$/.test(w.t)&&w.t.length>=N-1&&w.t.length<=N+2);if(t.length<3)return null;
+  const med=a=>{const b=a.slice().sort((x,y)=>x-y);return b[b.length>>1]};
+  const mc=med(t.map(w=>(w.x0+w.x1)/2)),mw=med(t.map(w=>w.x1-w.x0)),mh=med(t.map(w=>w.y1-w.y0));
+  const k=t.filter(w=>Math.abs((w.x0+w.x1)/2-mc)<mw*1.2);if(k.length<3)return null;
+  const x0=Math.max(0,Math.min(...k.map(w=>w.x0))-mh),x1=Math.min(W,Math.max(...k.map(w=>w.x1))+mh*0.6),y0=Math.max(0,Math.min(...k.map(w=>w.y0))-mh),y1=Math.min(H,Math.max(...k.map(w=>w.y1))+mh);
+  return {box:{x:x0/W,y:y0/H,w:(x1-x0)/W,h:(y1-y0)/H},n:k.length}}
+// combine several reads: keep every HN found in the database by any pass; keep other numbers from the main pass unless they look like a 1-digit misread of a database HN
+function combineReads(texts){const known=new Set(db.patients.map(p=>String(p.hn)));const sets=texts.map(t=>extractHNs(t,{}));
+  const inDb=new Set(sets.flat().filter(h=>known.has(h)));const diff1=(a,b)=>a.length===b.length&&[...a].filter((c,i)=>c!==b[i]).length===1;
+  const order=[];sets.flat().forEach(h=>{if(!order.includes(h))order.push(h)});
+  return order.filter(h=>inDb.has(h)||(sets[0].includes(h)&&![...inDb].some(x=>diff1(x,h))))}
+function previewWithBox(c,box){const p=scaled(c,520);const o=document.createElement('canvas');o.width=p.width;o.height=p.height;const g=o.getContext('2d');g.drawImage(p,0,0);
+  if(box){g.strokeStyle='#e11d48';g.lineWidth=3;g.strokeRect(box.x*o.width,box.y*o.height,box.w*o.width,box.h*o.height)}try{return o.toDataURL('image/jpeg',.8)}catch(e){return ''}}
+async function autoReadCanvas(c,tag){
+  let src=c,found=null,first=null;
+  for(const rot of [0,1,3,2]){const r=rotateCanvas(c,rot);const small=inkOnly(copyCanvas(scaled(r,2000)));
+    const d=await ocrRun(small,`${tag}กำลังหาคอลัมน์ HN…`,'sparse');if(!first)first=d.text;
+    found=findColumn(tsvWords(d),small.width,small.height);if(found){src=r;found.pass1=d.text;break}
+    if(rot===0&&extractHNs(d.text,{}).length===0&&!tsvWords(d).length)break}
+  if(!found){state.scan.preview=previewWithBox(c,null);return {texts:[first||''],auto:false}}
+  const crop=cropCanvas(src,found.box);
+  const a=(await ocrRun(crop,`${tag}กำลังอ่าน HN ในคอลัมน์…`,'col')).text;
+  const b=(await ocrRun(scaled(crop,Math.round(Math.max(crop.width,crop.height)/1.5)),`${tag}กำลังตรวจซ้ำ…`,'col')).text;
+  const bw=(await ocrRun(binarize(crop,Math.min(2,Math.max(1,900/crop.height))),`${tag}กำลังตรวจซ้ำรอบสุดท้าย…`,'col')).text;
+  state.scan.preview=previewWithBox(src,found.box);
+  return {texts:[a,b,bw,found.pass1],auto:true}}
+async function readFiles(files){
+  files=[...files].filter(Boolean);if(!files.length)return;const s=state.scan;let all=[];const shorts=[];let read=0,auto=0;s.preview='';
+  try{
+    for(let n=0;n<files.length;n++){const f=files[n];const tag=files.length>1?`ไฟล์ ${n+1}/${files.length}: `:'';setStatus(`${tag}กำลังเปิด ${f.name}…`,3);
+      const res=await readOne(f,tag);if(!res)continue;read++;if(res.auto)auto++;
+      const info={};extractHNs(res.texts[0],info);shorts.push(...info.short);all=all.concat(combineReads(res.texts))}
+  }catch(e){console.error(e);await endWorker();setStatus('อ่านไฟล์ไม่สำเร็จ: '+(inFrame?'หน้าแสดงผลนี้บล็อกการโหลดเครื่องมืออ่านภาพ (OCR) ให้เปิดเว็บแอปหรือไฟล์ HTML โดยตรง หรือพิมพ์/วาง HN แทน':'ตรวจสอบอินเทอร์เน็ต หรือพิมพ์/วาง HN ในช่องข้อความแทน'),0);render();return}
+  await endWorker();
+  all=[...new Set(all)];s.text=all.join('\n');s.short=shorts;
+  s.status=`อ่านได้ ${all.length} HN${auto?' จากคอลัมน์ HN ที่ระบบหาเอง (กรอบแดงในภาพ)':' (ไม่พบคอลัมน์ HN ชัดเจน จึงอ่านทั้งหน้า)'}${shorts.length?` · มีเลขอ่านไม่ครบหลัก ${shorts.length} รายการ`:''} — ตรวจทานแล้วกดค้นหาอีกครั้งถ้าแก้ไข`;s.pct=100;runMatch();s.short=shorts.concat(s.short||[]).filter((x,i,a)=>a.indexOf(x)===i);render();
+  toast(`อ่านได้ ${all.length} HN · เป็นอาสาสมัครวิจัย ${s.matches.length} ราย`);
+}
+async function readOne(f,tag){
+  if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)){
+    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
+    await loadScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js');
+    pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer()),isEvalSupported:false}).promise;
+    const texts=['','',''];let auto=false;
+    for(let i=1;i<=pdf.numPages;i++){const pg=await pdf.getPage(i);const tc=await pg.getTextContent();
+      let t='',lastY=null;tc.items.forEach(it=>{const y=Math.round(it.transform[5]);if(lastY!==null&&Math.abs(y-lastY)>3)t+='\n';else if(t)t+=' ';t+=it.str;lastY=y});
+      if(t.replace(/\s/g,'').length>=20){texts[0]+=t+'\n'}
+      else{const vp=pg.getViewport({scale:2.2});const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+        const r=await autoReadCanvas(c,`${tag}หน้า ${i}/${pdf.numPages}: `);r.texts.forEach((x,q)=>texts[q]+=(x||'')+'\n');if(r.auto)auto=true}}
+    return {texts,auto};
+  }
+  if(f.type.startsWith('image/')||/\.(jpe?g|png|webp|bmp|gif|tiff?)$/i.test(f.name)){const c=await fileToCanvas(f);return await autoReadCanvas(c,tag)}
+  throw new Error('type');
+}
+
+/* ---------- Word export ---------- */
+async function downloadWord(){
+  const s=state.scan;const gs=groups().filter(g=>!s.skip[g.d]);
+  if(!gs.length){toast('ไม่มีรายชื่อสำหรับสร้างไฟล์ Word');return}
+  toast('กำลังสร้างไฟล์ Word…');
+  try{await loadScript('https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js')}catch(e){toast('โหลดตัวสร้างไฟล์ Word ไม่สำเร็จ ตรวจสอบอินเทอร์เน็ต');return}
+  const D=window.docx;const F='TH Sarabun New';
+  const run=(text,o={})=>new D.TextRun({text,font:F,size:o.size||32,bold:!!o.bold});
+  const B={style:D.BorderStyle.SINGLE,size:8,color:'000000'};const NB={style:D.BorderStyle.NONE,size:0,color:'FFFFFF'};
+  const children=[];
+  gs.forEach((g,gi)=>{
+    if(gi===0||s.split)children.push(new D.Paragraph({pageBreakBefore:gi>0,tabStops:[{type:D.TabStopType.RIGHT,position:9600}],children:[run(db.unit,{size:28}),new D.TextRun({text:'\t',font:F,size:28}),run('รายชื่อวันที่ '+fmtD(s.date),{size:28})],spacing:{after:120}}));
+    const cell=[new D.Paragraph({keepNext:true,spacing:{after:120},children:[run('อาสาสมัครโครงการวิจัย '+drName(g.d),{bold:true,size:32})]})];
+    g.items.forEach((it,i)=>{
+      cell.push(new D.Paragraph({indent:{left:1000,hanging:500},keepNext:true,keepLines:true,spacing:{after:60},children:[run(`${i+1}.\t`,{size:32}),run(it.p.name,{bold:true,size:32}),run(` (${projLabel(it.es)})`,{size:32})],tabStops:[{type:D.TabStopType.LEFT,position:1000}]}));
+      cell.push(new D.Paragraph({indent:{left:1000},keepLines:true,spacing:{after:180},tabStops:[{type:D.TabStopType.LEFT,position:4300}],children:[run('HN'+it.p.hn,{size:32}),new D.TextRun({text:'\t',font:F,size:32}),run('F/u '+fuLabel(it.es,s.date,db.includeToday),{size:32})]}));
+    });
+    children.push(new D.Table({width:{size:100,type:D.WidthType.PERCENTAGE},borders:{top:B,bottom:B,left:B,right:B,insideHorizontal:NB,insideVertical:NB},
+      rows:[new D.TableRow({cantSplit:false,children:[new D.TableCell({children:cell,margins:{top:140,bottom:60,left:200,right:200},borders:{top:B,bottom:B,left:B,right:B}})]})]}));
+    children.push(new D.Paragraph({children:[run('',{size:20})],spacing:{after:120}}));
+  });
+  const doc=new D.Document({creator:'นัดอาสาสมัครวิจัย',title:'รายชื่ออาสาสมัครโครงการวิจัย',styles:{default:{document:{run:{font:F,size:32}}}},
+    sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:1134,bottom:1134,left:1134,right:1134}}},children}]});
+  const blob=await D.Packer.toBlob(doc);const filename=`รายชื่ออาสาสมัครวิจัย_${beFile(s.date)}.docx`;
+  await saveFile(filename,blob,'ไฟล์ Word');
+}
+async function saveFile(filename,blob,what){
+  if(window.claude&&typeof window.claude.use==='function'){
+    const dl=await window.claude.use('downloads');
+    if(!dl){toast('หน้านี้ดาวน์โหลดไฟล์ไม่ได้ ให้เปิดไฟล์ HTML ในเบราว์เซอร์โดยตรง');return false}
+    try{await dl.save({filename,data:blob});toast(`ดาวน์โหลด${what}แล้ว`);return true}
+    catch(e){if(e&&e.code==='declined')return false;toast(e&&e.code==='rate_limited'?'มีหน้าต่างบันทึกเปิดอยู่ ลองใหม่อีกครั้ง':'ดาวน์โหลดไม่สำเร็จ ให้เปิดไฟล์ HTML ในเบราว์เซอร์โดยตรง');return false}
+  }
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast(`ดาวน์โหลด${what}แล้ว`);return true;
+}
+
+/* ---------- export / backup ---------- */
+const beDMY=d=>{if(!d)return '';const x=parseD(d);return `${x.getDate()}/${x.getMonth()+1}/${x.getFullYear()+543}`};
+function splitName(full){full=String(full||'').trim();const m=full.match(/^(นางสาว|นาง|นาย|เด็กชาย|เด็กหญิง|ด\.ช\.|ด\.ญ\.|น\.ส\.|Mr\.?|Mrs\.?|Ms\.?|Miss)\s*/i);const pre=m?m[1]:'';const rest=full.slice(m?m[0].length:0).trim().split(/\s+/);return [pre,rest[0]||'',rest.slice(1).join(' ')]}
+const beSlash=d=>{if(!d)return '';const x=parseD(d);return `${pad(x.getDate())}/${pad(x.getMonth()+1)}/${x.getFullYear()+543}`};
+async function exportExcel(only){
+  toast('กำลังสร้างไฟล์ Excel…');
+  try{await loadScript('https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js')}catch(e){toast('โหลดตัวสร้างไฟล์ Excel ไม่สำเร็จ ตรวจสอบอินเทอร์เน็ต');return}
+  const X=window.XLSX;const wb=X.utils.book_new();
+  const add=(name,rows,widths)=>{const ws=X.utils.aoa_to_sheet(rows);ws['!cols']=widths.map(w=>({wch:w}));ws['!autofilter']={ref:X.utils.encode_range({s:{r:0,c:0},e:{r:Math.max(0,rows.length-1),c:rows[0].length-1}})};
+    for(let r=1;r<rows.length;r++){const c=ws[X.utils.encode_cell({r,c:0})];if(c){c.t='s';c.z='@'}}X.utils.book_append_sheet(wb,ws,name)};
+  // one sheet per project, one row per volunteer, one column per visit (same layout as the unit's follow-up sheet)
+  const thin={style:'thin',color:{rgb:'A6A6A6'}};const BD={top:thin,bottom:thin,left:thin,right:thin};
+  const sty=(o={})=>({font:{name:'TH SarabunPSK',sz:16,bold:!!o.b},alignment:{horizontal:o.l?'left':'center',vertical:'center'},border:BD,...(o.fill?{fill:{patternType:'solid',fgColor:{rgb:o.fill}}}:{} ),numFmt:'@'});
+  const short=v=>`${v.n} ${({d:'day',w:'wk',m:'mo'})[v.u||'w']}`;
+  db.projects.filter(pr=>!only||pr.id===only).forEach(pr=>{
+    const rows=[];db.patients.forEach(p=>p.enr.forEach(e=>{if(e.projectId===pr.id)rows.push({p,e})}));
+    rows.sort((a,b)=>byProjId(a.e,b.e)||natCmp(a.p.hn,b.p.hn));
+    const nV=Math.max((pr.plan||[]).length,...rows.map(r=>r.e.visits.length),0);
+    const vh=[...Array(nV)].map((_,j)=>pr.plan&&pr.plan[j]?short(pr.plan[j]):`Visit ${j+1}`);
+    const refH=(pr.refType==='วันผ่าตัด'?'Op':pr.refType||'Ref')+'_D/M/Y';
+    const head=['','CODE','ID','Article','Name','Surname','Tel','แพทย์',refH,...vh];
+    const aoa=[head];const fills=[];
+    rows.forEach((r,i)=>{const sp=splitName(r.p.name);
+      aoa.push([i+1,r.p.hn,r.e.subjectId||'',sp[0],sp[1],sp[2],r.p.phone||'',drName(r.e.doctorId),beDMY(r.e.refDate),...[...Array(nV)].map((_,j)=>{const v=r.e.visits[j];return v?(v.date?beDMY(v.date)+(v.note?' ('+v.note+')':''):(v.note||'')):''})]);
+      fills.push([...Array(nV)].map((_,j)=>{const v=r.e.visits[j];if(!v)return null;if(!v.date)return v.note?'EDEDED':null;return v.done?'C6E0B4':(v.date<TODAY?'F8CBAD':null)}))});
+    const ws=X.utils.aoa_to_sheet(aoa);const C=head.length;
+    for(let rr=0;rr<aoa.length;rr++)for(let c=0;c<C;c++){const ref=X.utils.encode_cell({r:rr,c});if(!ws[ref])ws[ref]={t:'s',v:''};const cell=ws[ref];
+      if(c>0){cell.t='s';cell.v=String(cell.v)}
+      if(rr===0)cell.s=sty({b:true,fill:c===8?'FFE699':(c>8?'D9E1F2':'F2F2F2')});
+      else cell.s=sty({l:c===4||c===5||c===7,fill:c>8?fills[rr-1][c-9]:null});}
+    const L=aoa.length+1;const leg=[['C6E0B4','มาแล้ว'],['F8CBAD','เลยวันนัด ยังไม่มา'],[null,'ยังไม่ถึงวันนัด']];
+    leg.forEach(([f,t],k)=>{const a=X.utils.encode_cell({r:L+k,c:1}),b=X.utils.encode_cell({r:L+k,c:2});ws[a]={t:'s',v:'',s:sty({fill:f})};ws[b]={t:'s',v:t,s:{font:{name:'TH SarabunPSK',sz:14},alignment:{vertical:'center'}}}});
+    ws['!ref']=X.utils.encode_range({s:{r:0,c:0},e:{r:L+leg.length,c:C-1}});
+    ws['!cols']=[{wch:5},{wch:12},{wch:8},{wch:10},{wch:16},{wch:18},{wch:16},{wch:24},{wch:14},...vh.map(()=>({wch:14}))];
+    ws['!rows']=aoa.map(()=>({hpt:24}));
+    X.utils.book_append_sheet(wb,ws,String(pr.code||'โครงการ').replace(/[\\/?*\[\]:]/g,'-').slice(0,31));
+  });
+  const appt=[['HN','ชื่อ–นามสกุล','เบอร์โทร','โครงการ','ชื่อโครงการ','ID','แพทย์เจ้าของไข้','วันออกตรวจ','วันอ้างอิง','วันที่อ้างอิง (พ.ศ.)','Visit','วันนัด (พ.ศ.)','วัน','สถานะ','หมายเหตุ']];
+  db.patients.flatMap(p=>p.enr.map(e=>({p,e}))).sort((a,b)=>byProjId(a.e,b.e)||natCmp(a.p.hn,b.p.hn)).forEach(({p,e})=>{{if(only&&e.projectId!==only)return;const pr=proj(e.projectId);
+    const base=[p.hn,p.name,p.phone||'',pr?.code||'',pr?.name||'',e.subjectId||'',drName(e.doctorId),docDay(e.doctorId)!=null?daysText(docDays(e.doctorId)):'',pr?.refType||'',beSlash(e.refDate)];
+    if(!e.visits.length)appt.push([...base,'','','','ยังไม่กำหนดนัด']);
+    e.visits.forEach((v,j)=>appt.push([...base,'Visit '+(j+1),beSlash(v.date),v.date?DAYF[dow(v.date)]:'',!v.date?'ไม่มีวันนัด':v.done?'มาแล้ว':(v.date<TODAY?'ไม่มาตามนัด':'รอมา'),v.note||'']))}});
+  add('นัดหมาย (ทุก Visit)',appt,[11,26,14,12,34,8,24,12,12,14,9,13,10,13,30]);
+  if(!only){
+  const vol=[['HN','ชื่อ–นามสกุล','เบอร์โทร','จำนวนโครงการ','F/u ถัดไป (พ.ศ.)','หมายเหตุอาสาสมัคร']];
+  db.patients.slice().sort((a,b)=>a.hn.localeCompare(b.hn)).forEach(p=>{const nx=p.enr.map(e=>nextFu(e,TODAY,true)).filter(Boolean).sort()[0];vol.push([p.hn,p.name,p.phone||'',p.enr.length,beSlash(nx),p.note||''])});
+  add('อาสาสมัคร',vol,[11,26,14,13,15]);
+  const pj=[['รหัสโครงการ','ชื่อโครงการ','วันอ้างอิง','แผน Visit','จำนวนอาสาสมัคร']];
+  db.projects.forEach(p=>pj.push([p.code,p.name,p.refType||'',(p.plan||[]).map((v,j)=>`V${j+1}=${planText(v)}`).join(', '),db.patients.filter(x=>x.enr.some(e=>e.projectId===p.id)).length]));
+  add('โครงการ',pj,[14,40,14,60,15]);
+  const dr=[['แพทย์','วันออกตรวจ','จำนวนอาสาสมัคร']];db.doctors.forEach(d=>dr.push(['อ.'+d.name,daysText(daysOf(d)),db.patients.filter(x=>x.enr.some(e=>e.doctorId===d.id)).length]));
+  add('แพทย์',dr,[28,14,15]);
+  }
+  const out=X.write(wb,{bookType:'xlsx',type:'array'});
+  await saveFile(only?`โครงการ_${proj(only)?.code||'project'}_${beFile(TODAY)}.xlsx`:`ฐานข้อมูลอาสาสมัครวิจัย_${beFile(TODAY)}.xlsx`,new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),'ไฟล์ Excel');
+}
+/* ---------- import from Excel template ---------- */
+const XLSXURL='https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js';
+const TPL={
+  doctors:['ชื่อแพทย์ *','วันออกตรวจ *'],
+  projects:['รหัสโครงการ *','ชื่อโครงการ *','วันอ้างอิง',...[...Array(10)].map((_,i)=>'Visit '+(i+1))],
+  vols:['HN *','คำนำหน้า','ชื่อ *','นามสกุล *','เบอร์โทร','รหัสโครงการ *','ID ในโครงการ','แพทย์เจ้าของไข้ *','วันอ้างอิง (วว/ดด/ปปปป พ.ศ.)','มาแล้วถึง Visit',...[...Array(10)].map((_,i)=>`Visit ${i+1} วันนัด`)]
+};
+async function downloadTemplate(){
+  try{await loadScript(XLSXURL)}catch(e){toast('โหลดตัวสร้างไฟล์ Excel ไม่สำเร็จ ตรวจสอบอินเทอร์เน็ต');return}
+  const X=window.XLSX,wb=X.utils.book_new();
+  const hs=(fill)=>({font:{name:'TH SarabunPSK',sz:15,bold:true},fill:{patternType:'solid',fgColor:{rgb:fill}},alignment:{horizontal:'center',vertical:'center',wrapText:true},border:{top:{style:'thin',color:{rgb:'A6A6A6'}},bottom:{style:'thin',color:{rgb:'A6A6A6'}},left:{style:'thin',color:{rgb:'A6A6A6'}},right:{style:'thin',color:{rgb:'A6A6A6'}}}});
+  const mk=(name,head,rows,w)=>{const ws=X.utils.aoa_to_sheet([head,...rows]);head.forEach((h,c)=>{const ref=X.utils.encode_cell({r:0,c});ws[ref].s=hs(h.includes('*')?'FCE4D6':(/^Visit/.test(h)?'E2EFDA':'DDEBF7'))});
+    for(let r=1;r<=rows.length;r++)head.forEach((_,c)=>{const ref=X.utils.encode_cell({r,c});if(ws[ref]){ws[ref].t='s';ws[ref].v=String(ws[ref].v);ws[ref].z='@'}});
+    ws['!cols']=w.map(x=>({wch:x}));X.utils.book_append_sheet(wb,ws,name)};
+  const days=d=>DAYF[d];
+  const docs=db.doctors.length?db.doctors.map(d=>[d.name,daysOf(d).map(k=>DAYF[k]).join(', ')]):[['ธนกร วงศ์สวัสดิ์','จันทร์']];
+  const projs=db.projects.length?db.projects.map(p=>[p.code,p.name,p.refType||'',...(p.plan||[]).map(v=>`${v.n} ${({d:'day',w:'wk',m:'mo'})[v.u||'w']}`)]):[['WRIST','ตัวอย่างโครงการ','วันผ่าตัด','2 wk','6 wk','3 mo']];
+  const ex=db.doctors[0]&&db.projects[0]?[['0012345','นาย','ตัวอย่าง','ทดสอบ','081-000-0000',db.projects[0].code,'001',db.doctors[0].name,beDMY(TODAY),'']]:[['0012345','นาย','ตัวอย่าง','ทดสอบ','081-000-0000','WRIST','001','ธนกร วงศ์สวัสดิ์',beDMY(TODAY),'']];
+  mk('อาสาสมัคร',TPL.vols,ex,[12,11,14,16,15,15,10,24,16,11,...Array(10).fill(13)]);
+  mk('แพทย์',TPL.doctors,docs,[30,16]);
+  mk('โครงการ',TPL.projects,projs,[16,44,16,...Array(10).fill(10)]);
+  const help=[['แบบฟอร์มนำเข้าข้อมูล — ระบบนัดอาสาสมัครวิจัย'],[''],['หัวคอลัมน์สีส้ม = จำเป็น · สีฟ้า = ไม่บังคับ · สีเขียว = Visit'],['แพทย์: วันออกตรวจ = จันทร์ / อังคาร / พุธ / พฤหัสบดี / ศุกร์ (ไม่มีออกตรวจเสาร์–อาทิตย์)'],['โครงการ: Visit = ระยะเวลานับจากวันอ้างอิง เช่น 2 wk, 3 mo, 10 day'],['อาสาสมัคร: 1 แถว = 1 คนใน 1 โครงการ · วันที่ วว/ดด/ปปปป พ.ศ. · ถ้าไม่กรอกวันนัด ระบบคำนวณจากวันอ้างอิง'],['อาสาสมัคร: มาแล้วถึง Visit = ตัวเลข เช่น 2 หมายถึง Visit 1–2 มาแล้ว'],['อาสาสมัคร: ช่อง Visit ใส่ “✓ 12/10/2569” = มาแล้ว · “12/10/2569 (โทรเลื่อน)” = มีหมายเหตุ · ใส่ข้อความอย่างเดียว เช่น “ปฏิเสธการมา” = หมายเหตุไม่มีวันนัด'],['แพทย์: ออกตรวจหลายวันได้ เช่น “จันทร์, พุธ”'],['ห้ามเปลี่ยนชื่อชีตและหัวคอลัมน์']];
+  const wh=X.utils.aoa_to_sheet(help);wh['!cols']=[{wch:100}];wh.A1.s={font:{name:'TH SarabunPSK',sz:20,bold:true,color:{rgb:'0A5EA8'}}};X.utils.book_append_sheet(wb,wh,'คำอธิบาย');
+  const out=X.write(wb,{bookType:'xlsx',type:'array'});
+  await saveFile('แบบฟอร์มนำเข้าข้อมูล-อาสาสมัครวิจัย.xlsx',new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),'แบบฟอร์ม Excel');
+}
+const DAYMAP={'อาทิตย์':0,'อา':0,'จันทร์':1,'จ':1,'อังคาร':2,'อ':2,'พุธ':3,'พ':3,'พฤหัสบดี':4,'พฤหัส':4,'พฤ':4,'ศุกร์':5,'ศ':5,'เสาร์':6,'ส':6,'sun':0,'mon':1,'tue':2,'wed':3,'thu':4,'fri':5,'sat':6};
+function parseDays(v){const parts=String(v||'').replace(/และ/g,',').split(/[,/+、\s]+/).map(x=>x.trim()).filter(Boolean);if(!parts.length)return null;const out=[];for(const p of parts){const k=parseDay(p);if(k==null||k===undefined)return null;if(!out.includes(k))out.push(k)}return out}
+function parseDay(v){v=String(v||'').trim().replace(/^วัน/,'').replace(/\.$/,'').toLowerCase();if(v==='')return null;if(/^[0-6]$/.test(v))return Number(v);for(const k in DAYMAP)if(v===k||v.startsWith(k)&&k.length>2)return DAYMAP[k];return undefined}
+function parseDateCell(v,X){
+  if(v==null||v==='')return '';
+  if(typeof v==='number'){const d=X.SSF.parse_date_code(v);if(!d)return null;let y=d.y;if(y>2400)y-=543;return `${y}-${pad(d.m)}-${pad(d.d)}`}
+  const t=String(v).trim().replace(/[๐-๙]/g,c=>'๐๑๒๓๔๕๖๗๘๙'.indexOf(c));
+  let m=t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);if(m){let y=+m[1];if(y>2400)y-=543;return chk(y,+m[2],+m[3])}
+  m=t.match(/^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{2}|\d{4})$/);if(!m)return null;let y=+m[3];if(y<100)y+=y>=40?2500:2000;if(y>2400)y-=543;return chk(y,+m[2],+m[1]);
+  function chk(y,mo,d){const dt=new Date(y,mo-1,d);if(dt.getFullYear()!==y||dt.getMonth()!==mo-1||dt.getDate()!==d)return null;return toISO(dt)}
+}
+function parsePlanCell(v){const t=String(v||'').trim().toLowerCase();if(!t)return null;const m=t.match(/^(\d+(?:\.\d+)?)\s*(wk|wks|w|week|weeks|สัปดาห์|สัปดาห|mo|mos|m|month|months|เดือน|d|day|days|วัน)$/);if(!m)return undefined;
+  const u=/^(mo|mos|m|month|months|เดือน)$/.test(m[2])?'m':(/^(d|day|days|วัน)$/.test(m[2])?'d':'w');return {n:Number(m[1]),u}}
+const normDoc=n=>String(n||'').replace(/^อ\.\s*/,'').replace(/\s+/g,' ').trim();
+function sheetRows(X,wb,name,head){const ws=wb.Sheets[name];if(!ws)return null;const aoa=X.utils.sheet_to_json(ws,{header:1,raw:true,defval:''});if(!aoa.length)return [];
+  const h=aoa[0].map(x=>String(x).trim());const idx=head.map(c=>{const key=c.replace(/\s*\*$/,'').replace(/\s*\(.*\)$/,'');return h.findIndex(x=>x.replace(/\s*\*$/,'').replace(/\s*\(.*\)$/,'')===key)});
+  return aoa.slice(1).map((r,i)=>({row:i+2,v:idx.map(k=>k<0?'':r[k])})).filter(r=>r.v.some(x=>String(x).trim()!==''))}
+async function importExcel(file){
+  try{await loadScript(XLSXURL)}catch(e){toast('โหลดตัวอ่านไฟล์ Excel ไม่สำเร็จ ตรวจสอบอินเทอร์เน็ต');return}
+  const X=window.XLSX;let wb;try{wb=X.read(new Uint8Array(await file.arrayBuffer()),{type:'array'})}catch(e){toast('เปิดไฟล์ไม่ได้ ต้องเป็นไฟล์ .xlsx');return}
+  const errs=[],warns=[];const S=v=>String(v??'').trim();
+  const W=JSON.parse(JSON.stringify({doctors:db.doctors,projects:db.projects,patients:db.patients}));
+  const ch={doctors:new Set(),projects:new Set(),patients:new Set()};const cnt={dn:0,du:0,pn:0,pu:0,vn:0,vu:0,en:0,eu:0};
+  // doctors
+  const dr=sheetRows(X,wb,'แพทย์',TPL.doctors)||[];const seenDoc=new Set();
+  dr.forEach(({row,v})=>{const name=normDoc(v[0]);const day=parseDays(v[1]);if(!name){errs.push(['แพทย์',row,'ไม่มีชื่อแพทย์']);return}
+    if(!day){errs.push(['แพทย์',row,`วันออกตรวจไม่ถูกต้อง “${S(v[1])}” (ใช้ เช่น จันทร์ หรือ จันทร์, พุธ)`]);return}
+    if(day.some(k=>!WD(k))){errs.push(['แพทย์',row,`ไม่มีออกตรวจวันเสาร์–อาทิตย์ “${S(v[1])}” (ใช้ จันทร์–ศุกร์)`]);return}
+    let d=W.doctors.find(x=>normDoc(x.name)===name);if(d){const nd=[...new Set([...(seenDoc.has(name)?daysOf(d):[]),...day])].sort((a,b)=>((a+6)%7)-((b+6)%7));if(daysOf(d).join()!==nd.join()){d.days=nd;d.day=nd[0];if(!ch.doctors.has(d.id))cnt.du++;ch.doctors.add(d.id)}}else{d={id:uid('d'),name,day:day[0],days:day};W.doctors.push(d);cnt.dn++;ch.doctors.add(d.id)}seenDoc.add(name)});
+  // projects
+  const pr=sheetRows(X,wb,'โครงการ',TPL.projects)||[];
+  pr.forEach(({row,v})=>{const code=S(v[0]),name=S(v[1]);if(!code||!name){errs.push(['โครงการ',row,'ต้องมีรหัสและชื่อโครงการ']);return}
+    const plan=[];let bad=false;v.slice(3,13).forEach((c,j)=>{const x=parsePlanCell(c);if(x===undefined){errs.push(['โครงการ',row,`Visit ${j+1} “${S(c)}” อ่านไม่ได้ (ใช้ เช่น 2 wk, 3 mo, 10 day)`]);bad=true}else if(x)plan.push(x)});if(bad)return;
+    plan.sort((a,b)=>planDays(a)-planDays(b));
+    let p=W.projects.find(x=>x.code.toLowerCase()===code.toLowerCase());
+    if(p){Object.assign(p,{name,refType:S(v[2])||p.refType||'วันผ่าตัด'});if(plan.length)p.plan=plan;cnt.pu++}else{p={id:uid('p'),code,name,refType:S(v[2])||'วันผ่าตัด',plan};W.projects.push(p);cnt.pn++}ch.projects.add(p.id)});
+  // volunteers
+  const vr=sheetRows(X,wb,'อาสาสมัคร',TPL.vols);
+  if(vr===null&&!dr.length&&!pr.length){toast('ไม่พบชีต “อาสาสมัคร” “แพทย์” หรือ “โครงการ” ในไฟล์ — ใช้แบบฟอร์มของระบบ');return}
+  const seenP=new Set();
+  (vr||[]).forEach(({row,v})=>{
+    let hn=S(v[0]);if(typeof v[0]==='number')warns.push(['อาสาสมัคร',row,`HN ${hn} ถูกบันทึกเป็นตัวเลข เลขศูนย์นำหน้าอาจหาย — ควรตั้งคอลัมน์ HN เป็น Text`]);
+    const first=S(v[2]),last=S(v[3]),code=S(v[5]);const miss=[];if(!hn)miss.push('HN');if(!first)miss.push('ชื่อ');if(!last)miss.push('นามสกุล');if(!code)miss.push('รหัสโครงการ');if(!S(v[7]))miss.push('แพทย์เจ้าของไข้');
+    if(miss.length){errs.push(['อาสาสมัคร',row,'ขาด '+miss.join(', ')]);return}
+    const p=W.projects.find(x=>x.code.toLowerCase()===code.toLowerCase());if(!p){errs.push(['อาสาสมัคร',row,`ไม่พบโครงการ “${code}”`]);return}
+    const d=W.doctors.find(x=>normDoc(x.name)===normDoc(v[7]));if(!d){errs.push(['อาสาสมัคร',row,`ไม่พบแพทย์ “${S(v[7])}”`]);return}
+    const ref=parseDateCell(v[8],X);if(ref===null){errs.push(['อาสาสมัคร',row,`วันอ้างอิง “${S(v[8])}” อ่านไม่ได้ (ใช้ วว/ดด/ปปปป)`]);return}
+    const vis=[];let lastSlot=-1;v.slice(10,20).forEach((c,j)=>{if(c===''||c==null)return;let t=c,done=false;if(typeof c==='string'){t=c.trim();if(/^[✓✔]/.test(t)||/[✓✔]$/.test(t)){done=true;t=t.replace(/^[✓✔]\s*|\s*[✓✔]$/g,'')}}
+      let note='';const nm=typeof t==='string'&&t.match(/^(.*?\d{2,4})\s*[\(（](.+)[\)）]\s*$/);if(nm){t=nm[1];note=nm[2].trim()}
+      const x=parseDateCell(t,X);if(x===null){if(typeof t==='string'&&/[ก-๙A-Za-z]/.test(t)){vis[j]={date:'',done:false,note:t}}else warns.push(['อาสาสมัคร',row,`Visit ${j+1} “${S(c)}” อ่านไม่ได้ — ข้ามช่องนี้`])}else if(x)vis[j]={date:x,done,note};lastSlot=j});
+    const visitsIn=[];for(let j=0;j<=lastSlot;j++)if(vis[j])visitsIn.push(vis[j]);const dates=visitsIn.filter(x=>x.date).map(x=>x.date);
+    const doneN=S(v[9])===''?null:parseInt(S(v[9]),10);if(doneN!==null&&!(doneN>=0)){errs.push(['อาสาสมัคร',row,`มาแล้วถึง Visit “${S(v[9])}” ต้องเป็นตัวเลข`]);return}
+    const name=(S(v[1])+first+' '+last).trim();
+    let pt=W.patients.find(x=>x.hn===hn);
+    if(!pt){pt={id:uid('pt'),hn,name,phone:S(v[4]),enr:[]};W.patients.push(pt);if(!seenP.has(hn))cnt.vn++}else{if(!seenP.has(hn)&&!ch.patients.has(pt.id))cnt.vu++;pt.name=name;if(S(v[4]))pt.phone=S(v[4])}
+    seenP.add(hn);ch.patients.add(pt.id);
+    let e=pt.enr.find(x=>x.projectId===p.id);const isNew=!e;
+    if(!e){e={id:uid('e'),projectId:p.id,subjectId:'',doctorId:d.id,refDate:'',visits:[]};pt.enr.push(e);cnt.en++}else cnt.eu++;
+    e.subjectId=S(v[6])||e.subjectId;e.doctorId=d.id;if(ref)e.refDate=ref;
+    if(visitsIn.length){const hasMark=visitsIn.some(x=>x.done);e.visits=visitsIn.map((x,j)=>({date:x.date,done:x.date?(hasMark?x.done:(e.visits[j]?.done||false)):false,note:x.note||''}));
+      const dd=daysOf(d);const off=dates.filter(x=>!dd.includes(dow(x))).length;if(off)warns.push(['อาสาสมัคร',row,`มีวันนัด ${off} วันที่ไม่ตรงวันออกตรวจของ อ.${d.name} (${daysText(dd)}) — นำเข้าตามที่กรอก`])}
+    else if(ref&&(isNew||!e.visits.length||e.visits.every(x=>!x.done))){const saveDoc=db;db={...db,projects:W.projects,doctors:W.doctors};calcVisits(e);db=saveDoc;if(!p.plan?.length)warns.push(['อาสาสมัคร',row,`โครงการ ${p.code} ยังไม่มีแผน Visit จึงคำนวณวันนัดไม่ได้`])}
+    if(doneN!==null)e.visits.forEach((x,j)=>{if(x.date&&j<doneN)x.done=true});
+  });
+  const okRows=(vr||[]).length-errs.filter(e=>e[0]==='อาสาสมัคร').length;
+  const list=(a,cls)=>a.length?`<div class="tw" style="max-height:220px;overflow:auto"><table class="t"><thead><tr><th>ชีต</th><th>แถว</th><th>รายละเอียด</th></tr></thead><tbody>${a.map(x=>`<tr><td class="small">${esc(x[0])}</td><td class="small">${x[1]}</td><td class="small" style="color:var(--${cls})">${esc(x[2])}</td></tr>`).join('')}</tbody></table></div>`:'';
+  const nothing=!ch.doctors.size&&!ch.projects.size&&!ch.patients.size;
+  const m=openModal('ตรวจสอบก่อนนำเข้า',`<div class="small muted">ไฟล์: <b>${esc(file.name)}</b></div>
+    <div class="exp">
+      <div class="expc"><b>แพทย์</b><span>ใหม่ ${cnt.dn} · อัปเดต ${cnt.du}</span></div>
+      <div class="expc"><b>โครงการ</b><span>ใหม่ ${cnt.pn} · อัปเดต ${cnt.pu}</span></div>
+      <div class="expc"><b>อาสาสมัคร</b><span>ใหม่ ${cnt.vn} คน · อัปเดต ${cnt.vu} คน</span><span class="small muted">การลงทะเบียนโครงการ ใหม่ ${cnt.en} · อัปเดต ${cnt.eu} (${okRows} แถวผ่าน)</span></div>
+    </div>
+    ${errs.length?`<div class="err">แถวที่มีปัญหา ${errs.length} แถว — จะไม่ถูกนำเข้า</div>${list(errs,'bad')}`:'<div class="chip ok" style="align-self:flex-start">ไม่พบแถวที่มีปัญหา</div>'}
+    ${warns.length?`<div class="small" style="color:var(--warn);font-weight:600">ข้อควรตรวจ ${warns.length} รายการ</div>${list(warns,'warn')}`:''}
+    <div class="small muted">ข้อมูลเดิมที่ไม่มีในไฟล์จะไม่ถูกลบ · จับคู่ด้วย HN / รหัสโครงการ / ชื่อแพทย์</div>`,
+    `<button class="btn" data-close>ยกเลิก</button><button class="btn primary" id="imp-go" ${nothing?'disabled':''}>นำเข้าข้อมูล</button>`);
+  $('#imp-go',m).onclick=()=>{db.doctors=W.doctors;db.projects=W.projects;db.patients=W.patients;
+    save({doctors:W.doctors.filter(x=>ch.doctors.has(x.id)),projects:W.projects.filter(x=>ch.projects.has(x.id)),patients:W.patients.filter(x=>ch.patients.has(x.id))});
+    closeModal();toast(`นำเข้าแล้ว: อาสาสมัคร ${cnt.vn+cnt.vu} คน · โครงการ ${cnt.pn+cnt.pu} · แพทย์ ${cnt.dn+cnt.du}`);render()};
+}
+
+async function exportBackup(){
+  const data={app:'research-volunteer-appointments',exportedAt:new Date().toISOString(),db};
+  if(await saveFile(`สำรองข้อมูลอาสาสมัครวิจัย_${beFile(TODAY)}.json`,new Blob([JSON.stringify(data,null,1)],{type:'application/json'}),'ไฟล์สำรองข้อมูล')){db.lastBackup=TODAY;save({settings:{lastBackup:TODAY}});render()}
+}
+function importBackup(file){
+  const r=new FileReader();r.onload=()=>{let data;try{data=JSON.parse(r.result)}catch(e){toast('ไฟล์นี้อ่านไม่ได้ ต้องเป็นไฟล์สำรองข้อมูล (.json) จากระบบนี้');return}
+    const nd=data&&data.db;if(!nd||!Array.isArray(nd.patients)||!Array.isArray(nd.projects)||!Array.isArray(nd.doctors)){toast('ไฟล์นี้ไม่ใช่ไฟล์สำรองข้อมูลของระบบนี้');return}
+    confirmBox('นำเข้าไฟล์สำรองข้อมูล',`ข้อมูลปัจจุบันจะถูกแทนที่ด้วยข้อมูลจากไฟล์ <b>${esc(file.name)}</b><br>อาสาสมัคร ${nd.patients.length} ราย · โครงการ ${nd.projects.length} · แพทย์ ${nd.doctors.length}<br><span class="small muted">แนะนำให้สำรองข้อมูลปัจจุบันก่อน</span>`,'แทนที่ข้อมูล',()=>{if(GAS){setSync('saving');srv('replaceAll',[nd],res=>{setSync('ok');gotDb(res.db);toast(`นำเข้าข้อมูลแล้ว อาสาสมัคร ${res.db.patients.length} ราย`)},err=>{setSync('error');toast('นำเข้าไม่สำเร็จ: '+(err&&err.message||err))});return}db=nd;save();toast(`นำเข้าข้อมูลแล้ว อาสาสมัคร ${db.patients.length} ราย`);render()})};
+  r.readAsText(file);
+}
+
+/* ---------- page: setup ---------- */
+function pageSetup(){
+  const used=pid=>db.patients.filter(p=>p.enr.some(e=>e.projectId===pid)).length;
+  const usedD=did=>db.patients.filter(p=>p.enr.some(e=>e.doctorId===did)).length;
+  return `<div class="head"><div><h1>โครงการและแพทย์</h1><p>กำหนด Visit ของแต่ละโครงการ แล้วระบบจะคำนวณวันนัดให้อาสาสมัครจากวันอ้างอิง (เช่น วันผ่าตัด)</p></div></div>
+    <section class="panel"><div class="panel-h"><h2>โครงการวิจัยและแผน Visit</h2><button class="btn sm primary" data-act="addproj">+ เพิ่มโครงการ</button></div><div class="tw"><table class="t resp"><thead><tr><th>รหัสโครงการ</th><th>ชื่อโครงการ</th><th>แผน Visit (นับจากวันอ้างอิง)</th><th>อาสาสมัคร</th><th></th></tr></thead><tbody>
+    ${db.projects.map(p=>`<tr><td data-label="รหัสโครงการ"><input class="inp" data-pj="${p.id}" data-k="code" value="${esc(p.code)}" style="min-width:110px" aria-label="รหัสโครงการ"></td><td data-label="ชื่อโครงการ"><input class="inp" data-pj="${p.id}" data-k="name" value="${esc(p.name)}" style="min-width:220px" aria-label="ชื่อโครงการ"></td>
+      <td style="min-width:260px" data-label="แผน Visit"><div class="small muted">วันอ้างอิง: <b style="color:var(--ink)">${esc(p.refType||'—')}</b></div><div class="vchips" style="margin-top:4px">${(p.plan||[]).map((v,j)=>`<span class="vchip" style="cursor:default"><small>V${j+1}</small>${esc(planText(v))}</span>`).join('')||'<span class="small" style="color:var(--warn)">ยังไม่ได้กำหนด Visit</span>'}</div></td>
+      <td data-label="อาสาสมัคร">${used(p.id)} ราย</td><td class="nowrap act"><button class="btn sm primary" data-act="plan" data-id="${p.id}">ตั้งค่า Visit</button> <button class="btn sm danger" data-act="delproj" data-id="${p.id}" ${used(p.id)?'disabled title="มีอาสาสมัครในโครงการ"':''}>ลบ</button></td></tr>`).join('')}</tbody></table></div></section>
+  <div class="grid2">
+    <section class="panel"><div class="panel-h"><h2>แพทย์เจ้าของไข้</h2><button class="btn sm primary" data-act="adddoc">+ เพิ่ม</button></div><div class="tw"><table class="t resp"><thead><tr><th>ชื่อ (พิมพ์เป็น “อ.ชื่อ”)</th><th>วันออกตรวจ (เลือกได้หลายวัน)</th><th>อาสาสมัคร</th><th></th></tr></thead><tbody>
+    ${db.doctors.map(d=>`<tr><td data-label="ชื่อแพทย์"><input class="inp" data-dr="${d.id}" value="${esc(d.name)}" aria-label="ชื่อแพทย์"></td><td data-label="วันออกตรวจ"><div class="daychips" role="group" aria-label="วันออกตรวจ">${[1,2,3,4,5].map(k=>`<label class="${daysOf(d).includes(k)?'on':''}"><input type="checkbox" data-drday="${d.id}" value="${k}" ${daysOf(d).includes(k)?'checked':''}>${DAYS[k]}</label>`).join('')}</div></td><td data-label="อาสาสมัคร">${usedD(d.id)} ราย</td><td class="act"><button class="btn sm danger" data-act="deldoc" data-id="${d.id}" ${usedD(d.id)?'disabled title="มีอาสาสมัครที่ดูแล"':''}>ลบ</button></td></tr>`).join('')}</tbody></table></div></section>
+    <section class="panel"><div class="panel-b"><div class="field" style="max-width:520px"><label class="lbl" for="unit">ชื่อหน่วยงาน (มุมบนของใบพิมพ์)</label><input class="inp" id="unit" value="${esc(db.unit)}"></div>
+    ${GAS?'<div class="small muted">ข้อมูลเก็บใน Google Sheets ของหน่วยงาน ผู้ใช้ทุกคนเห็นข้อมูลชุดเดียวกัน</div>':'<div class="small muted">โหมดสาธิต: ข้อมูลเก็บในเบราว์เซอร์นี้เท่านั้น</div><div><button class="btn danger" data-act="reset">รีเซ็ตเป็นข้อมูลตัวอย่าง</button></div>'}</div></section>
+  </div>
+  <section class="panel" id="export"><div class="panel-h"><h2>ส่งออกและสำรองฐานข้อมูล</h2><span class="small muted">อาสาสมัคร ${db.patients.length} ราย · การเข้าร่วม ${db.patients.reduce((a,p)=>a+p.enr.length,0)} · นัด ${db.patients.reduce((a,p)=>a+p.enr.reduce((b,e)=>b+e.visits.length,0),0)} รายการ</span></div>
+    <div class="panel-b"><div class="exp">
+      <div class="expc"><b>ส่งออกเป็น Excel (.xlsx)</b><span class="small muted">ชีตละโครงการ: 1 แถวต่ออาสาสมัคร · CODE (HN), Article, Name, Surname, Tel, วันผ่าตัด และคอลัมน์วันนัดแต่ละ Visit (เขียว = มาแล้ว) ตามด้วยชีตนัดหมายทั้งหมด อาสาสมัคร โครงการ แพทย์ — วันที่เป็น พ.ศ. HN ไม่หายเลขศูนย์นำหน้า</span><button class="btn primary" data-act="xlsx">ดาวน์โหลด Excel</button></div>
+      <div class="expc"><b>สำรองข้อมูล (.json)</b><span class="small muted">เก็บข้อมูลทั้งหมดไว้ในไฟล์เดียว ใช้ย้ายเครื่องหรือกู้คืนข้อมูล${db.lastBackup?` · สำรองล่าสุด ${fmtD(db.lastBackup)}`:' · ยังไม่เคยสำรอง'}</span><button class="btn" data-act="backup">ดาวน์โหลดไฟล์สำรอง</button></div>
+      <div class="expc"><b>นำเข้าจาก Excel</b><span class="small muted">กรอกข้อมูลแพทย์ โครงการ และอาสาสมัครในแบบฟอร์ม แล้วนำเข้า ระบบจะแสดงสรุปและรายการที่มีปัญหาให้ตรวจก่อนยืนยัน</span><div class="row"><button class="btn" data-act="tpl">ดาวน์โหลดแบบฟอร์ม</button><label class="btn primary" for="import-xlsx">นำเข้าไฟล์ Excel…</label><input type="file" id="import-xlsx" accept=".xlsx,.xls" hidden></div></div>
+      <div class="expc"><b>นำเข้าไฟล์สำรอง</b><span class="small muted">กู้คืนจากไฟล์ .json ที่ส่งออกจากระบบนี้ ข้อมูลปัจจุบันจะถูกแทนที่ (มีให้ยืนยันก่อน)</span><label class="btn" for="restore-file">เลือกไฟล์สำรอง…</label><input type="file" id="restore-file" accept=".json,application/json" hidden></div>
+      ${GAS?'<div class="expc"><b>ชีตรายงานใน Google Sheets</b><span class="small muted">สร้างชีต “รายงาน-รหัสโครงการ” ในไฟล์ฐานข้อมูล 1 แถวต่ออาสาสมัคร คอลัมน์ละ Visit ช่องสีเขียว = มาแล้ว</span><button class="btn" data-act="gsheet">สร้าง/อัปเดตชีตรายงาน</button></div>':''}
+    </div></div></section>`;
+}
+
+function planModal(pid){
+  const pr=proj(pid);let plan=clone(pr.plan||[]);if(!plan.length)plan.push({n:2,u:'w'});
+  const enrCount=db.patients.reduce((a,p)=>a+p.enr.filter(e=>e.projectId===pid&&e.refDate).length,0);
+  const m=openModal(`ตั้งค่า Visit — ${esc(pr.code)}`,`
+    <div class="field" style="max-width:320px"><label class="lbl" for="pl-ref">นับจากวันอ้างอิง</label><input class="inp" id="pl-ref" list="pl-refs" value="${esc(pr.refType||'วันผ่าตัด')}"><datalist id="pl-refs"><option value="วันผ่าตัด"><option value="วันเข้าโครงการ"><option value="วันเริ่มการรักษา"><option value="วันฉีดยา"></datalist></div>
+    <div class="small muted">ทุก Visit นับจากวันอ้างอิงโดยตรง ไม่ได้นับต่อจาก Visit ก่อนหน้า · สูงสุด ${MAXV} Visit</div>
+    <div class="tw"><table class="t"><thead><tr><th>Visit</th><th>ระยะเวลาหลังวันอ้างอิง</th><th>ตัวอย่าง ถ้าวันอ้างอิงคือวันนี้</th><th></th></tr></thead><tbody id="pl-body"></tbody></table></div>
+    <div><button class="btn sm" id="pl-add">+ เพิ่ม Visit</button></div>
+    ${enrCount?`<label class="dsel"><input type="checkbox" id="pl-apply">คำนวณวันนัดใหม่ให้อาสาสมัครเดิม ${enrCount} รายในโครงการนี้ด้วย (Visit ที่มาแล้วไม่เปลี่ยน)</label>`:''}
+    <div class="err" id="pl-err"></div>`,
+    `<button class="btn" data-close>ยกเลิก</button><button class="btn primary" id="pl-save">บันทึกแผน Visit</button>`);
+  const body=$('#pl-body',m);
+  const draw=()=>{body.innerHTML=plan.map((v,j)=>`<tr><td><b>Visit ${j+1}</b></td><td><div class="row" style="flex-wrap:nowrap"><input class="inp" type="number" min="0" step="1" data-j="${j}" data-k="n" value="${esc(v.n)}" style="width:90px" aria-label="จำนวน Visit ${j+1}"><select class="inp" data-j="${j}" data-k="u" style="width:110px" aria-label="หน่วย Visit ${j+1}">${Object.entries(UNIT).map(([k,[t]])=>`<option value="${k}" ${k===(v.u||'w')?'selected':''}>${t}</option>`).join('')}</select></div></td><td class="small nowrap">${Number(v.n)>=0&&v.n!==''?fmtD(addDays(TODAY,planDays(v))):'—'}</td><td><button class="btn sm danger" data-pdel="${j}" ${plan.length<=1?'disabled':''}>ลบ</button></td></tr>`).join('');$('#pl-add',m).disabled=plan.length>=MAXV};
+  draw();
+  m.addEventListener('change',e=>{const t=e.target;if(t.dataset.j===undefined)return;plan[+t.dataset.j][t.dataset.k]=t.value;draw()});
+  m.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+    if(t.id==='pl-add'){const last=plan[plan.length-1];plan.push({n:last?Number(last.n)+4:2,u:last?.u||'w'});draw();return}
+    if(t.dataset.pdel){plan.splice(+t.dataset.pdel,1);draw();return}
+    if(t.id==='pl-save'){const err=$('#pl-err',m);const clean=plan.map(v=>({n:Number(v.n),u:v.u||'w'}));
+      if(clean.some(v=>!(v.n>0)||!Number.isFinite(v.n))){err.textContent='ระยะเวลาของทุก Visit ต้องมากกว่า 0';return}
+      clean.sort((a,b)=>planDays(a)-planDays(b));if(new Set(clean.map(planDays)).size!==clean.length){err.textContent='มี Visit ที่ตรงกับวันเดียวกัน';return}
+      pr.plan=clean;pr.refType=$('#pl-ref',m).value.trim()||'วันอ้างอิง';
+      let n=0;const aff=[];if($('#pl-apply',m)?.checked)db.patients.forEach(p=>p.enr.forEach(e=>{if(e.projectId===pid&&calcVisits(e)){n++;if(!aff.includes(p))aff.push(p)}}));
+      save({projects:[pr],patients:aff});closeModal();toast(n?`บันทึกแผนและคำนวณวันนัดใหม่ ${n} ราย`:'บันทึกแผน Visit แล้ว');render()}
+  });
+}
+
+/* ---------- Thai (B.E.) date picker ---------- */
+const TH_MF=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+const beFile=s=>{const d=parseD(s);return `${d.getDate()}-${d.getMonth()+1}-${d.getFullYear()+543}`};
+function tdate(attrs,value,lockDay,cls){
+  return `<span class="tdwrap"><input type="hidden" ${attrs} value="${value||''}"><button type="button" class="tdbtn ${cls||''} ${value?'':'empty'}" data-tdopen ${lockDay!=null&&String(lockDay)!==''?`data-lock="${[].concat(lockDay).join(',')}"`:''} aria-haspopup="dialog">${value?`${DAYS[dow(value)]} ${fmtD(value)}`:'เลือกวันที่'}</button></span>`;
+}
+let tdState=null;
+function tdClose(){const p=$('#tdpop');if(p)p.remove();tdState=null}
+function tdOpen(btn){
+  tdClose();const inp=btn.previousElementSibling;const v=inp.value;const lock=btn.dataset.lock!=null&&btn.dataset.lock!==''?btn.dataset.lock.split(',').map(Number):null;
+  const base=parseD(v||TODAY);tdState={btn,inp,lock,y:base.getFullYear(),m:base.getMonth()};
+  const p=document.createElement('div');p.id='tdpop';p.setAttribute('role','dialog');p.setAttribute('aria-label','เลือกวันที่');document.body.appendChild(p);tdDraw();
+  const r=btn.getBoundingClientRect();const h=p.offsetHeight,w=p.offsetWidth;
+  let top=r.bottom+4;if(top+h>innerHeight-8)top=Math.max(8,r.top-h-4);let left=Math.min(r.left,innerWidth-w-12);p.style.top=top+'px';p.style.left=Math.max(12,left)+'px';
+  const f=p.querySelector('.tdg button.sel')||p.querySelector('.tdg button:not(:disabled)');if(f)f.focus();
+}
+function tdDraw(){
+  const st=tdState,p=$('#tdpop');if(!st||!p)return;const first=new Date(st.y,st.m,1);const start=addDays(toISO(first),-first.getDay());const cur=st.inp.value;
+  let cells='';for(let i=0;i<42;i++){const d=addDays(start,i);const dd=parseD(d);const out=dd.getMonth()!==st.m;const dis=st.lock!=null&&!st.lock.includes(dd.getDay());
+    cells+=`<button type="button" data-tdpick="${d}" class="${out?'out':''} ${d===cur?'sel':''} ${d===TODAY?'today':''} ${!dis&&st.lock!=null?'ok':''}" ${dis?'disabled':''} aria-label="${DAYS[dd.getDay()]} ${fmtD(d)}">${dd.getDate()}</button>`}
+  p.innerHTML=`<div class="tdh"><button type="button" data-tdnav="-12" aria-label="ปีก่อน">«</button><button type="button" data-tdnav="-1" aria-label="เดือนก่อน">‹</button><b>${TH_MF[st.m]} ${st.y+543}</b><button type="button" data-tdnav="1" aria-label="เดือนถัดไป">›</button><button type="button" data-tdnav="12" aria-label="ปีถัดไป">»</button></div>
+  <div class="tdg">${DAYS.map(x=>`<span>${x}</span>`).join('')}${cells}</div>
+  <div class="tdf"><span>${st.lock!=null?`เลือกได้เฉพาะวัน${daysText(st.lock)}`:'ปี พ.ศ.'}</span><button type="button" data-tdtoday>วันนี้</button></div>`;
+}
+function tdPick(d){const st=tdState;if(!st)return;let v=d;if(st.lock!=null)v=snapDay(v,st.lock);st.inp.value=v;st.btn.textContent=`${DAYS[dow(v)]} ${fmtD(v)}`;st.btn.classList.remove('empty');const inp=st.inp;tdClose();inp.dispatchEvent(new Event('change',{bubbles:true}))}
+document.addEventListener('click',e=>{
+  const o=e.target.closest('[data-tdopen]');if(o){e.preventDefault();e.stopPropagation();if(tdState&&tdState.btn===o)tdClose();else tdOpen(o);return}
+  const pop=e.target.closest('#tdpop');if(!pop){if(tdState)tdClose();return}
+  e.stopPropagation();const st=tdState;
+  const n=e.target.closest('[data-tdnav]');if(n){const k=Number(n.dataset.tdnav);const d=new Date(st.y,st.m+k,1);st.y=d.getFullYear();st.m=d.getMonth();tdDraw();return}
+  const pk=e.target.closest('[data-tdpick]');if(pk){tdPick(pk.dataset.tdpick);return}
+  if(e.target.closest('[data-tdtoday]')){const d=parseD(TODAY);st.y=d.getFullYear();st.m=d.getMonth();tdDraw()}
+},true);
+document.addEventListener('keydown',e=>{if(tdState&&e.key==='Escape'){e.stopPropagation();const b=tdState.btn;tdClose();b.focus()}},true);
+window.addEventListener('resize',tdClose);
+document.addEventListener('scroll',e=>{if(tdState&&!(e.target.closest&&e.target.closest('#tdpop')))tdClose()},true);
+
+/* ---------- modal / toast ---------- */
+function openModal(title,body,foot,small){$('#modal-root').innerHTML=`<div class="modal-bg" data-bg><div class="modal ${small?'sm':''}" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="modal-h"><h2>${title}</h2><button class="btn sm" data-close aria-label="ปิด">✕</button></div><div class="modal-b">${body}</div><div class="modal-f">${foot}</div></div></div>`;const m=$('#modal-root .modal');setTimeout(()=>{const f=m.querySelector('.modal-b input,.modal-b select');if(f)f.focus()},20);return m}
+function closeModal(){$('#modal-root').innerHTML=''}
+function confirmBox(title,text,ok,fn){const m=openModal(title,`<div>${text}</div>`,`<button class="btn" data-close>ยกเลิก</button><button class="btn danger" id="cb-ok">${ok}</button>`,true);$('#cb-ok',m).onclick=()=>{closeModal();fn()}}
+let tt;function toast(t){let e=$('.toast');if(!e){e=document.createElement('div');e.className='toast';e.setAttribute('role','status');document.body.appendChild(e)}e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,4000)}
+
+/* ---------- actions ---------- */
+const ACT={
+  add:()=>patientModal(),edit:d=>patientModal(d.id),
+  del:d=>{const p=db.patients.find(x=>x.id===d.id);confirmBox('ลบอาสาสมัคร',`ลบ <b>${esc(p.name)}</b> (HN <span class="hn">${esc(p.hn)}</span>) พร้อมโครงการและวันนัดทั้งหมด?`,'ลบอาสาสมัคร',()=>{db.patients=db.patients.filter(x=>x.id!==d.id);save({del:{patients:[d.id]}});toast('ลบแล้ว');render()})},
+  word:()=>downloadWord(),
+  sday:d=>{state.scan.date=d.v==='next'?nextWorkday(TODAY):TODAY;render()},
+  dropnear:d=>{const s=state.scan;s.drop=s.drop||{};s.drop[d.id]=true;runMatch();render();toast('ตัดออกจากรายชื่อแล้ว')},
+  usehn:d=>{const s=state.scan;s.text=s.text.split(/\r?\n/).map(l=>l.trim()===d.from?d.to:l.split(d.from).join(d.to)).join('\n');runMatch();render();toast(`เปลี่ยน ${d.from} เป็น ${d.to} แล้ว`)},
+  xlsx:()=>exportExcel(),
+  xlsxpj:d=>exportExcel(d.id),
+  openpj:d=>{state.pj={id:d.id,q:'',doctor:'',show:'all'};render();try{window.scrollTo(0,0)}catch(e){}},
+  closepj:()=>{state.pj.id='';render()},
+  pjshow:d=>{state.pj.show=d.v;render()},
+  markst:d=>{const p=db.patients.find(x=>x.id===d.p);const e=p&&p.enr.find(x=>x.id===d.e);if(!e)return;
+    confirmBox('เปลี่ยนสถานะเป็น “'+STLAB[d.v]+'”',`${esc(p.name)} · ${esc(proj(e.projectId)?.code||'')} ID ${esc(e.subjectId||'—')}<br>ระบบจะไม่นับเป็นขาดนัด ไม่ดึงขึ้นมาตอนสแกน และไม่แสดงในรายชื่อนัด — เปลี่ยนกลับได้ที่ปุ่ม “แก้ไข”`,'เปลี่ยนสถานะ',()=>{e.status=d.v;save({patients:[p]});render();toast('เปลี่ยนสถานะแล้ว')})},
+  addinpj:d=>{presetProject=d.id;patientModal();presetProject=''},
+  backup:()=>exportBackup(),
+  tpl:()=>downloadTemplate(),
+  dshift:d=>{state.dash.date=addDays(state.dash.date,Number(d.n));render()},
+  dtoday:()=>{state.dash.date=TODAY;state.dash.auto=false;render()},
+  dpick:d=>{state.dash.date=d.d;render()},
+  dprint:()=>{$('#print-root').innerHTML=dashSheet();try{window.print()}catch(e){}},
+  togv:d=>{const p=db.patients.find(x=>x.id===d.p);const e=p.enr.find(x=>x.id===d.e);const v=e.visits[+d.v];if(!v.date)return;v.done=!v.done;save({patients:[p]});toast(`${p.name} · Visit ${+d.v+1} ${v.done?'บันทึกว่ามาแล้ว':'ยกเลิกการบันทึกว่ามา'}`);render()},
+  sample:()=>{state.scan.text=SAMPLE;state.scan.status='';runMatch();render()},
+  match:()=>{state.scan.text=$('#txt').value;runMatch();render();toast(`พบอาสาสมัครวิจัย ${state.scan.matches.length} ราย`)},
+  clear:()=>{Object.assign(state.scan,{text:'',ran:false,hns:[],matches:[],missing:[],short:[],drop:{},skip:{},status:'',pct:0});render()},
+  print:()=>{$('#print-root').innerHTML=sheetHTML();try{window.print()}catch(e){}},
+  addproj:()=>{const id=uid('p');const np={id,code:'NEW',name:'โครงการใหม่',refType:'วันผ่าตัด',plan:[]};db.projects.push(np);save({projects:[np]});render();planModal(id)},
+  plan:d=>planModal(d.id),
+  delproj:d=>{db.projects=db.projects.filter(p=>p.id!==d.id);save({del:{projects:[d.id]}});render()},
+  adddoc:()=>{const nd={id:uid('d'),name:'ชื่อแพทย์',day:1,days:[1]};db.doctors.push(nd);save({doctors:[nd]});render()},
+  deldoc:d=>{db.doctors=db.doctors.filter(x=>x.id!==d.id);save({del:{doctors:[d.id]}});render()},
+  refresh:()=>{setSync('load');reload()},
+  gsheet:()=>{toast('กำลังสร้างชีตรายงาน…');srv('exportReportSheetsWeb',[],r=>{toast('สร้างชีตรายงานแยกโครงการแล้ว เปิดดูได้ในไฟล์ Google Sheets')},err=>toast('สร้างไม่สำเร็จ: '+(err&&err.message||err)))},
+  reset:()=>confirmBox('รีเซ็ตข้อมูล','ข้อมูลที่เพิ่มหรือแก้ไขจะถูกลบและแทนที่ด้วยข้อมูลตัวอย่าง','รีเซ็ต',()=>{db=seed();save();ACT.clear();toast('รีเซ็ตแล้ว')})
+};
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-close]')||e.target.matches('[data-bg]')){closeModal();return}
+  const b=e.target.closest('[data-act]');if(b&&ACT[b.dataset.act]){e.preventDefault();ACT[b.dataset.act](b.dataset)}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+document.addEventListener('input',e=>{const t=e.target;
+  if(t.id==='q'){state.q=t.value;render();return}
+  if(t.dataset.pj){const pr=proj(t.dataset.pj);pr[t.dataset.k]=t.value;save({projects:[pr]},900);return}
+  if(t.dataset.dr){const dd=doc(t.dataset.dr);dd.name=t.value;save({doctors:[dd]},900);return}
+  if(t.dataset.drday){const d=doc(t.dataset.drday);const sel=[...document.querySelectorAll(`[data-drday="${d.id}"]:checked`)].map(x=>Number(x.value));if(!sel.length){toast('แพทย์ต้องมีวันออกตรวจอย่างน้อย 1 วัน');render();return}d.days=sel;d.day=sel[0];let n=0;const aff=[];db.patients.forEach(p=>p.enr.forEach(e=>{if(e.doctorId===d.id){const k=snapEnr(e);n+=k;if(k&&!aff.includes(p))aff.push(p)}}));save({doctors:[d],patients:aff});toast(`อ.${d.name} ออกตรวจวัน${daysText(daysOf(d))}${n?` · ย้ายวันนัดที่ยังไม่มา ${n} Visit ให้ตรงวัน`:''}`);render();return}
+  if(t.id==='unit'){db.unit=t.value;save({settings:{unit:db.unit}},900)}
+});
+window.addEventListener('hashchange',route);
+function bootLocal(){
+{const el=$('#sync');if(el)el.textContent='DEMO · ข้อมูลในเบราว์เซอร์นี้'}
+db=load();if(!db||!db.v)db=seed();
+if(!db.plans){const SEEDP={pA:['วันผ่าตัด',[2,6,12,24,52]],pB:['วันผ่าตัด',[1,4,8,12]],pC:['วันฉีดยา',[2,3,6,9,18]]};
+  db.projects.forEach(p=>{if(!p.plan){const sp=SEEDP[p.id];p.plan=sp?sp[1].map(n=>({n,u:'w'})):[];p.refType=p.refType||(sp?sp[0]:'วันผ่าตัด')}});
+  db.patients.forEach(pt=>pt.enr.forEach(e=>{if(e.refDate===undefined){const pr=proj(e.projectId);const first=e.visits.map(v=>v.date).filter(Boolean).sort()[0];e.refDate=pr&&pr.plan.length&&first?addDays(first,-planDays(pr.plan[0])):''}}));db.plans=true}
+if(db.doctors&&db.doctors.some(d=>!Array.isArray(d.days)))db.doctors.forEach(d=>{if(!Array.isArray(d.days))d.days=d.day!=null&&d.day!==''?[Number(d.day)]:[1]});
+if(!db.days){const DD={d1:1,d2:2,d3:3,d4:4};db.doctors.forEach(d=>{if(d.day==null)d.day=DD[d.id]??1});db.patients.forEach(p=>p.enr.forEach(snapEnr));db.days=true}
+if(!db.attended){db.patients.forEach(p=>p.enr.forEach(e=>e.visits.forEach(v=>{if(v.done===undefined)v.done=!!v.date&&v.date<TODAY})));db.attended=true}
+save();pickDashDate();route();}
+let INIT=null;try{const el=document.getElementById('init-db');const t=el?el.textContent.trim():'';if(t[0]==='{')INIT=JSON.parse(t)}catch(e){}
+if(GAS){const lo=$('#logout-btn');if(lo)lo.hidden=false;if(TOKEN)loadDb();else showLogin('');
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&!pend&&!syncing)reload(true)});
+  setInterval(()=>{if(document.visibilityState==='visible'&&!pend&&!syncing&&!typing())reload(true)},60000);
+  document.addEventListener('focusout',()=>setTimeout(()=>{if(dirtyRender&&!typing())render()},50));
+}else bootLocal();
+</script>
+</body>
+</html>
